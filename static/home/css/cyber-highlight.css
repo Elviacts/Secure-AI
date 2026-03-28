@@ -1,0 +1,378 @@
+/* ========================================
+   CYBERSECURITY PATTERN HIGHLIGHTING - Glassmorphism Style
+   Matches chatbot design
+   ======================================== */
+
+/* Base message text styling */
+.message-text {
+  color: rgba(255, 255, 255, 0.95);
+  line-height: 1.6;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+  font-size: 0.95em;
+}
+
+/* TERMINAL COMMANDS - Green glow */
+.terminal-command {
+  display: block;
+  background: rgba(0, 20, 0, 0.4);
+  color: #00ff9d;
+  font-family: 'Courier New', monospace;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border-left: 3px solid #00ff9d;
+  margin: 10px 0;
+  overflow-x: auto;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 255, 157, 0.3);
+  box-shadow: 0 4px 20px rgba(0, 255, 0, 0.1);
+  white-space: pre;
+}
+
+/* CODE BLOCKS - Dark glass */
+.code-block {
+  display: block;
+  background: rgba(10, 10, 20, 0.5);
+  color: #ffb74d;
+  font-family: 'Courier New', monospace;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin: 12px 0;
+  overflow-x: auto;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 183, 77, 0.3);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  white-space: pre;
+  max-width: 100%;
+}
+
+/* CVE BADGES - Red warning */
+.cve-badge {
+  background: linear-gradient(135deg, rgba(255, 68, 68, 0.3), rgba(255, 107, 107, 0.2));
+  color: #ff6b6b;
+  padding: 4px 10px;
+  border-radius: 15px;
+  font-size: 0.85em;
+  font-weight: 700;
+  display: inline-block;
+  margin: 0 4px 4px 0;
+  border: 1px solid rgba(255, 107, 107, 0.4);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 3px 10px rgba(255, 107, 107, 0.2);
+  text-shadow: 0 0 8px rgba(255, 107, 107, 0.3);
+}
+
+/* CWE BADGES - Orange */
+.cwe-badge {
+  background: linear-gradient(135deg, rgba(255, 167, 38, 0.3), rgba(255, 204, 128, 0.2));
+  color: #ffcc80;
+  padding: 4px 10px;
+  border-radius: 15px;
+  font-size: 0.85em;
+  font-weight: 700;
+  display: inline-block;
+  margin: 0 4px 4px 0;
+  border: 1px solid rgba(255, 204, 128, 0.4);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 3px 10px rgba(255, 204, 128, 0.2);
+}
+
+/* CVSS SCORES - Purple gradient */
+.cvss-badge {
+  background: linear-gradient(135deg, rgba(156, 39, 176, 0.3), rgba(206, 147, 216, 0.2));
+  color: #ce93d8;
+  padding: 4px 10px;
+  border-radius: 15px;
+  font-size: 0.85em;
+  font-weight: 700;
+  display: inline-block;
+  margin: 0 4px 4px 0;
+  border: 1px solid rgba(206, 147, 216, 0.4);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 3px 10px rgba(206, 147, 216, 0.2);
+}
+
+/* IP ADDRESSES - Blue glass */
+.ip-address {
+  background: rgba(30, 136, 229, 0.2);
+  color: #64b5f6;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9em;
+  border: 1px solid rgba(100, 181, 246, 0.4);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  display: inline-block;
+  margin: 0 2px;
+  box-shadow: 0 2px 8px rgba(30, 136, 229, 0.1);
+}
+
+/* PORT INFO - Green glass */
+.port-info {
+  background: rgba(76, 175, 80, 0.2);
+  color: #81c784;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9em;
+  border: 1px solid rgba(129, 199, 132, 0.4);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  display: inline-block;
+  margin: 0 2px;
+  box-shadow: 0 2px 8px rgba(76, 175, 80, 0.1);
+}
+
+/* ALERT NOTES - Yellow warning */
+.alert-note {
+  display: block;
+  background: linear-gradient(135deg, rgba(255, 193, 7, 0.2), rgba(255, 224, 130, 0.1));
+  border-left: 4px solid #ffb300;
+  padding: 10px 14px;
+  margin: 12px 0;
+  border-radius: 8px;
+  color: #ffcc80;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-right: 1px solid rgba(255, 179, 0, 0.3);
+  border-top: 1px solid rgba(255, 179, 0, 0.2);
+  border-bottom: 1px solid rgba(255, 179, 0, 0.2);
+  box-shadow: 0 4px 20px rgba(255, 179, 0, 0.1);
+}
+
+/* SECURITY REFERENCES - Purple glass */
+.security-ref {
+  background: rgba(92, 107, 192, 0.2);
+  color: #9fa8da;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 0.85em;
+  border: 1px solid rgba(159, 168, 218, 0.4);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  display: inline-block;
+  margin: 0 2px;
+  box-shadow: 0 2px 8px rgba(92, 107, 192, 0.1);
+}
+
+/* INLINE CODE - Orange glass */
+.inline-code {
+  background: rgba(0, 0, 0, 0.4);
+  color: #ffb74d;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9em;
+  border: 1px solid rgba(255, 183, 77, 0.4);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  box-shadow: 0 2px 8px rgba(255, 183, 77, 0.1);
+}
+
+/* LINKS in messages */
+.message-text a {
+  color: #64b5f6;
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(100, 181, 246, 0.5);
+  transition: all 0.2s ease;
+  padding: 0 2px;
+}
+
+.message-text a:hover {
+  color: #90caf9;
+  border-bottom: 1px solid rgba(144, 202, 249, 0.8);
+  text-shadow: 0 0 8px rgba(144, 202, 249, 0.3);
+}
+
+/* LISTS */
+.message-text ul,
+.message-text ol {
+  margin: 12px 0;
+  padding-left: 24px;
+}
+
+.message-text li {
+  margin: 6px 0;
+  line-height: 1.5;
+  padding-left: 8px;
+}
+
+/* BLOCKQUOTES */
+.message-text blockquote {
+  border-left: 4px solid rgba(102, 126, 234, 0.6);
+  margin: 16px 0;
+  padding-left: 20px;
+  color: rgba(255, 255, 255, 0.9);
+  font-style: italic;
+  background: rgba(102, 126, 234, 0.1);
+  padding: 12px 20px;
+  border-radius: 0 8px 8px 0;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-right: 1px solid rgba(102, 126, 234, 0.2);
+  border-top: 1px solid rgba(102, 126, 234, 0.1);
+  border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* HORIZONTAL RULE */
+.message-text hr {
+  border: none;
+  height: 2px;
+  background: linear-gradient(to right, 
+    transparent, 
+    rgba(102, 126, 234, 0.5), 
+    transparent);
+  margin: 24px 0;
+  border-radius: 1px;
+}
+
+/* TABLES */
+.message-text table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 16px 0;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.message-text th {
+  background: rgba(102, 126, 234, 0.3);
+  color: white;
+  padding: 12px;
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.message-text td {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.message-text tr:last-child td {
+  border-bottom: none;
+}
+
+.message-text tr:hover td {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* EMERGENCY MESSAGES - Red glow */
+.emergency-message {
+  display: block;
+  background: linear-gradient(135deg, rgba(255, 68, 68, 0.3), rgba(255, 107, 107, 0.2));
+  border-left: 4px solid #ff4444;
+  padding: 12px 16px;
+  margin: 16px 0;
+  border-radius: 8px;
+  color: #ffcccb;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-right: 1px solid rgba(255, 68, 68, 0.3);
+  border-top: 1px solid rgba(255, 68, 68, 0.2);
+  border-bottom: 1px solid rgba(255, 68, 68, 0.2);
+  box-shadow: 0 4px 25px rgba(255, 68, 68, 0.2);
+  animation: pulseEmergency 2s infinite;
+}
+
+@keyframes pulseEmergency {
+  0%, 100% { box-shadow: 0 4px 25px rgba(255, 68, 68, 0.2); }
+  50% { box-shadow: 0 4px 30px rgba(255, 68, 68, 0.4); }
+}
+
+/* COMMAND LINE PROMPTS */
+.command-prompt {
+  color: #00ff9d;
+  font-weight: bold;
+  margin-right: 8px;
+}
+
+/* MAC ADDRESSES */
+.mac-address {
+  background: rgba(158, 158, 158, 0.2);
+  color: #e0e0e0;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9em;
+  border: 1px solid rgba(224, 224, 224, 0.4);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  display: inline-block;
+  margin: 0 2px;
+}
+
+/* HASHES (MD5, SHA) */
+.hash-value {
+  background: rgba(121, 85, 72, 0.2);
+  color: #bcaaa4;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.85em;
+  border: 1px solid rgba(188, 170, 164, 0.4);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  display: inline-block;
+  margin: 0 2px;
+  word-break: break-all;
+}
+
+/* SECURITY LEVEL INDICATORS */
+.security-level-high { color: #ff4444; font-weight: bold; }
+.security-level-medium { color: #ffa726; font-weight: bold; }
+.security-level-low { color: #66bb6a; font-weight: bold; }
+.security-level-info { color: #29b6f6; font-weight: bold; }
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+  .terminal-command,
+  .code-block {
+    font-size: 0.85em;
+    padding: 6px 10px;
+  }
+  
+  .cve-badge,
+  .cwe-badge,
+  .cvss-badge {
+    padding: 3px 8px;
+    font-size: 0.8em;
+  }
+  
+  .message-text table {
+    display: block;
+    overflow-x: auto;
+    font-size: 0.85em;
+  }
+}
+
+@media (max-width: 480px) {
+  .terminal-command,
+  .code-block {
+    font-size: 0.8em;
+    padding: 4px 8px;
+  }
+  
+  .message-text {
+    font-size: 0.9em;
+  }
+  
+  .message-text ul,
+  .message-text ol {
+    padding-left: 20px;
+  }
+}

@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure AI Bot - Chat with PDF</title>
+    <link rel="stylesheet" href="/static/home/css/chatbot.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="/static/home/css/chatbot2.css">
+
+    <style>
+        /* Analysis Status Indicator */
+        .analysis-status {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(30px) saturate(180%);
+            -webkit-backdrop-filter: blur(30px) saturate(180%);
+            color: white;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            display: none;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+            animation: slideInRight 0.3s ease;
+        }
+
+        .analysis-status.active {
+            display: flex;
+        }
+
+        .analysis-status i {
+            animation: pulse 1.5s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .upload-menu-item[data-action="pdf"] i {
+            color: white;
+        }
+
+        /* Mode Upload Button Shade */
+        #mode-upload-button {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        /* PDF Processing Overlay */
+        .pdf-processing-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .pdf-processing-overlay.active {
+            display: flex;
+        }
+
+        .pdf-processing-content {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(30px) saturate(180%);
+            -webkit-backdrop-filter: blur(30px) saturate(180%);
+            padding: 40px 50px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .pdf-processing-content h3 {
+            color: white;
+            margin: 0 0 20px 0;
+            font-size: 24px;
+        }
+
+        .pdf-processing-steps {
+            color: rgba(255, 255, 255, 0.9);
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .pdf-processing-step {
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pdf-processing-step.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .pdf-processing-step.complete {
+            background: rgba(76, 175, 80, 0.3);
+        }
+
+        .pdf-processing-step i {
+            width: 20px;
+        }
+
+        .spinner {
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top: 3px solid white;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Mode Badge in Chat */
+        .message-mode-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+
+        .mode-badge-deep {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(30px) saturate(180%);
+            -webkit-backdrop-filter: blur(30px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .mode-badge-fast {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ccc;
+        }
+
+        /* PDF Info Badge in Message */
+        .pdf-info-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            background: rgba(255, 107, 107, 0.2);
+            border: 1px solid rgba(255, 107, 107, 0.5);
+            border-radius: 15px;
+            font-size: 12px;
+            color: #ff6b6b;
+            margin-top: 8px;
+        }
+
+        .pdf-info-badge i {
+            margin-right: 5px;
+        }
+
+        /* Welcome Container - Centered */
+        .welcome-container {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            max-width: 700px;
+            width: 90%;
+            opacity: 1;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+            pointer-events: none;
+            z-index: 10;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .welcome-container.hidden {
+            opacity: 0;
+            transform: translate(-50%, -40%);
+            pointer-events: none;
+        }
+
+        .welcome-message {
+            font-size: 2.2em;
+            font-weight: 300;
+            color: #ffffff;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            letter-spacing: 0.5px;
+        }
+
+        /* Dynamic greeting styles */
+.greeting-highlight {
+    color: white;
+    font-weight: 400;
+}
+
+        .service-text {
+            font-size: 0.8em;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .welcome-subtitle {
+            font-size: 1.2em;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .welcome-hint {
+            font-size: 0.95em;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body style="background:
+        linear-gradient(rgba(0, 50, 100, 0.2), rgba(0, 30, 80, 0.3)),
+        linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4));">
+
+    <!-- Background Image -->
+<video autoplay muted loop playsinline preload="auto" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1;">
+    <source src="/static/home/img/YTDown.com_YouTube_4K-Space-Star-scene-Free-M-G-Stock-Foota_Media_Gsc0HtG6rTc_001_1080p.mp4" type="video/mp4">
+</video>
+
+    <!-- Analysis Status Indicator -->
+    <div class="analysis-status" id="analysisStatus">
+        <i class="fas fa-brain"></i>
+        <span id="analysisStatusText">Deep Analysis Active</span>
+    </div>
+
+    <!-- PDF Processing Overlay -->
+    <div class="pdf-processing-overlay" id="pdfProcessingOverlay">
+        <div class="pdf-processing-content">
+<h3 id="processingTitle">Processing Document</h3>
+            <div class="spinner"></div>
+            <div class="pdf-processing-steps" id="processingSteps">
+                <div class="pdf-processing-step" data-step="upload">
+                    <i class="fas fa-circle-notch fa-spin"></i>
+                    <span class="processing-step-text">Uploading file...</span>
+                </div>
+                <div class="pdf-processing-step" data-step="extract">
+                    <i class="fas fa-circle"></i>
+                    <span>Extracting content...</span>
+                </div>
+                <div class="pdf-processing-step" data-step="analyze">
+                    <i class="fas fa-circle"></i>
+                    <span>Running deep analysis...</span>
+                </div>
+                <div class="pdf-processing-step" data-step="complete">
+                    <i class="fas fa-circle"></i>
+                    <span>Finalizing...</span>
+                </div>
+            </div>
+            <p style="color: rgba(255,255,255,0.7); margin-top: 20px; font-size: 14px;">
+                This may take 10-20 seconds for comprehensive analysis
+            </p>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="main-navbar">
+        <div class="nav-brand">
+            Secure AI
+        </div>
+        <ul class="nav-links">
+            <li><a href="/myapp/phishing_link">Check Links</a></li>
+            <li><a href="/myapp/userhome">Chatbot</a></li>
+            <li class="dropdown-nav-item">
+                <a href="#" class="dropdown-trigger">
+                    More <i class="fas fa-chevron-down dropdown-arrow"></i>
+                </a>
+                <div class="dropdown-nav-menu">
+                    <a href="/myapp/complaint_view_user" class="dropdown-nav-link">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span>My Complaints</span>
+                    </a>
+                    <a href="/myapp/changepass_user/" class="dropdown-nav-link">
+                        <i class="fas fa-key"></i>
+                        <span>Change Password</span>
+                    </a>
+                    <a href="/myapp/feedback" class="dropdown-nav-link">
+                        <i class="fas fa-comment-dots"></i>
+                        <span>Feedback</span>
+                    </a>
+                </div>
+            </li>
+        </ul>
+        <div class="profile-dropdown-container">
+            <div id="profile-indicator">
+    {% if user.photo %}
+        <img src="/media/{{ user.photo }}" alt="Profile Photo" 
+             style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; margin-right: 8px; vertical-align: middle;">
+    {% else %}
+        <i class="fas fa-user-circle" style="font-size: 1.5em; margin-right: 8px; vertical-align: middle;"></i>
+    {% endif %}
+    <span id="profile-username">{{ user.Fname }}</span>
+    <i class="fas fa-chevron-down profile-chevron"></i>
+</div>
+            <div id="profile-dropdown-content" class="profile-dropdown-menu">
+                <button id="logout-button" class="profile-dropdown-link">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar Toggle Button -->
+    <button class="sidebar-toggle" id="sidebarToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar -->
+    <div class="sidebar collapsed" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-title">Chat History</div>
+            <button class="sidebar-close" id="sidebarClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <button class="new-chat-btn" id="newChatBtn">
+            <i class="fas fa-plus"></i>
+            New Chat
+        </button>
+
+        <div class="sidebar-search">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchHistory" placeholder="Search chat history...">
+        </div>
+
+        <div class="chat-history" id="chatHistory">
+            <!-- History will be populated by JavaScript via AJAX -->
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-content expanded" id="mainContent">
+        <div class="chat-container">
+            <!-- Welcome Container (Shows when chat is empty) -->
+            <div class="welcome-container" id="welcomeContainer">
+                <div class="welcome-message" id="welcomeMessage"></div>
+            </div>
+
+            <!-- Chat Messages Area -->
+            <div class="chat-messages" id="chat-messages"></div>
+
+            <!-- Chat Input Area -->
+            <div class="chat-input-area centered" id="chatInputArea">
+                <div class="input-controls-wrapper">
+                    <!-- Combined Input Row with Mode/Upload Button -->
+                    <div class="input-row">
+                        <!-- Combined Mode/Upload Button -->
+                        <div class="file-upload-container">
+                            <button type="button" id="mode-upload-button" title="Mode & Upload">
+                                <i class="fas fa-bolt" id="mode-icon"></i>
+                                <i class="fas fa-chevron-down" style="font-size: 0.8em; margin-left: 5px;"></i>
+                            </button>
+                            <div class="upload-menu" id="upload-menu">
+                                <!-- Mode Selection Section -->
+                                <div class="upload-menu-section">
+                                    <div class="upload-menu-header">
+                                    </div>
+                                    <div class="upload-menu-item mode-option" data-mode="fast">
+                                        <i class="fas fa-bolt"></i>
+                                        <span>Fast Response</span>
+                                        <i class="fas fa-check check-icon" style="display: none;"></i>
+                                    </div>
+                                    <div class="upload-menu-item mode-option" data-mode="deep">
+                                        <i class="fas fa-brain"></i>
+                                        <span>Deep Analysis</span>
+                                        <i class="fas fa-check check-icon" style="display: none;"></i>
+                                    </div>
+                                </div>
+                                
+                                <!-- Divider -->
+                                <div class="upload-menu-divider"></div>
+                                
+                                <!-- Upload Section -->
+                                <div class="upload-menu-section">
+                                    
+                                    
+                                    <div class="upload-menu-item" data-action="pdf">
+                                        <i class="fas fa-file-pdf"></i>
+                                        <span>Upload PDF (Auto Deep Analysis)</span>
+                                    </div>
+                                    <div class="upload-menu-item" data-action="docx">
+                                        <i class="fas fa-file-word"></i>
+                                        <span>Upload DOCX (Auto Deep Analysis)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Text Input -->
+                        <form method="post" action="/myapp/model_call/" id="chat-form" style="flex: 1; display: flex; gap: 10px;">
+                            {% csrf_token %}
+                            <input type="hidden" name="topic_id" id="currentTopicId" value="{{ initial_topic_id|default:'' }}">
+                            <input type="hidden" name="mode" id="selected-mode" value="fast">
+                            <input type="hidden" name="initial_topic_title" id="initialTopicTitle" value="{{ initial_topic_title|default:'' }}">
+                            <textarea id="user-input" name="user-input" placeholder="Type /help for commands or your message..." rows="1"></textarea>
+                            
+
+                            <!-- Action Buttons -->
+                            <div class="action-buttons">
+                                <button type="button" id="mic-button" title="Voice input">
+                                    <i class="fas fa-microphone"></i>
+                                </button>
+                                <button type="button" id="tts-button" title="Read aloud">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                                <button type="submit" id="send-button">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                                <button type="button" id="stop-button" style="display: none;">
+                                    <i class="fas fa-stop"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden file inputs for PDF and DOCX -->
+    <input type="file" id="pdfUploadInput" accept=".pdf" style="display: none;">
+    <input type="file" id="docxUploadInput" accept=".docx,.doc" style="display: none;">
+
+    <script src="/static/home/js/chatbot.js"></script>
+    <script src="/static/home/js/chatbot2.js"></script>
+    <script>
+        // Dynamic Welcome Message Script
+        document.addEventListener('DOMContentLoaded', function() {
+            const welcomeMessage = document.getElementById('welcomeMessage');
+            const userName = '{{ user.Fname }}'; // Django template variable
+
+            if (welcomeMessage && userName) {
+                const now = new Date();
+                const hour = now.getHours();
+                const minutes = now.getMinutes();
+                const timeInMinutes = hour * 60 + minutes;
+                let greeting = '';
+
+                // More granular time-based greetings
+                if (hour >= 5 && hour < 11) {
+                    greeting = 'Good morning, bright and early';
+                } else if (hour === 11 || (hour === 12 && minutes === 0)) {
+                    greeting = 'Good morning, almost noon';
+                } else if (hour >= 12 && hour < 14) {
+                    greeting = 'Good afternoon, hope you\'re well';
+                } else if (timeInMinutes >= 14 * 60 && timeInMinutes < 16.5 * 60) { // 2:00pm to 4:30pm
+                    greeting = 'Good afternoon, productive time';
+                } else if (hour >= 17 && hour < 19) { // 5pm to 7pm
+                    greeting = 'Good evening, time to unwind';
+                } else if (hour >= 19 && hour < 21) {
+                    greeting = 'Good evening, time to relax';
+                } else if (hour >= 21 || hour < 5) {
+                    greeting = 'Hello there, ready to chat';
+                } else {
+                    greeting = 'Hello there, ready to chat';
+                }
+
+                // Create the dynamic message with highlighted greeting
+                const dynamicMessage = `<span class="greeting-highlight">${greeting}, ${userName}!</span><br><span class="service-text">Cyber Assistance at your service</span>`;
+                welcomeMessage.innerHTML = dynamicMessage;
+            }
+        });
+    </script>
+    <script>
+        // ========================================
+// DEBUG SCRIPT - Add this to your HTML temporarily to test
+// Add this inside a <script> tag at the bottom of chatbot.html
+// Remove once everything works correctly
+// ========================================
+
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('🐛 DEBUG MODE ACTIVE');
+    
+    // Wait a bit for everything to load
+    setTimeout(() => {
+        console.log('=== INITIAL STATE CHECK ===');
+        // Monitor for message additions
+        const chatMessages = document.getElementById('chat-messages');
+        if (chatMessages) {
+            const observer = new MutationObserver((mutations) => {
+                console.log('🔄 DOM CHANGED - Messages modified');
+                setTimeout(() => {
+                    debugChatState();
+                }, 100);
+            });
+            
+            observer.observe(chatMessages, {
+                childList: true,
+                subtree: true
+            });
+        }
+        
+    }, 1000);
+});
+
+function debugChatState() {
+    const chatMessages = document.getElementById('chat-messages');
+    const inputArea = document.getElementById('chatInputArea');
+    const welcomeContainer = document.getElementById('welcomeContainer');
+    
+    console.log('╔════════════════════════════════════════╗');
+    console.log('║     CHATBOT DEBUG STATE CHECK          ║');
+    console.log('╚════════════════════════════════════════╝');
+    
+    // Check messages
+    const allMessages = chatMessages ? chatMessages.querySelectorAll('.chat-message:not(#typing-indicator)') : [];
+    const userMessages = chatMessages ? chatMessages.querySelectorAll('.user-message') : [];
+    const botMessages = chatMessages ? chatMessages.querySelectorAll('.bot-message:not(#typing-indicator)') : [];
+    
+    console.log('📊 MESSAGE COUNT:');
+    console.log(`   Total Messages: ${allMessages.length}`);
+    console.log(`   User Messages: ${userMessages.length}`);
+    console.log(`   Bot Messages: ${botMessages.length}`);
+    console.log(`   Has Messages: ${allMessages.length > 0 ? '✅ YES' : '❌ NO'}`);
+    
+    // Check welcome container
+    if (welcomeContainer) {
+        const welcomeStyles = window.getComputedStyle(welcomeContainer);
+        console.log('\n🏠 WELCOME CONTAINER:');
+        console.log(`   Display: ${welcomeStyles.display}`);
+        console.log(`   Opacity: ${welcomeStyles.opacity}`);
+        console.log(`   Visibility: ${welcomeStyles.visibility}`);
+        console.log(`   Has "hidden" class: ${welcomeContainer.classList.contains('hidden')}`);
+        console.log(`   Should be hidden: ${allMessages.length > 0 ? '✅ YES' : '❌ NO'}`);
+        console.log(`   Actually hidden: ${welcomeStyles.display === 'none' || welcomeStyles.opacity === '0' ? '✅ YES' : '❌ NO'}`);
+    } else {
+        console.log('\n❌ WELCOME CONTAINER NOT FOUND!');
+    }
+    
+    // Check input area
+    if (inputArea) {
+        const inputStyles = window.getComputedStyle(inputArea);
+        console.log('\n⌨️ INPUT AREA:');
+        console.log(`   Has "centered" class: ${inputArea.classList.contains('centered')}`);
+        console.log(`   Position: ${inputStyles.position}`);
+        console.log(`   Top: ${inputStyles.top}`);
+        console.log(`   Bottom: ${inputStyles.bottom}`);
+        console.log(`   Transform: ${inputStyles.transform}`);
+        console.log(`   Should be centered: ${allMessages.length === 0 ? '✅ YES' : '❌ NO'}`);
+        console.log(`   Actually centered: ${inputArea.classList.contains('centered') ? '✅ YES' : '❌ NO'}`);
+    } else {
+        console.log('\n❌ INPUT AREA NOT FOUND!');
+    }
+    
+    // Check function availability
+    console.log('\n🔧 FUNCTIONS:');
+    console.log(`   window.updateInputPosition: ${typeof window.updateInputPosition === 'function' ? '✅ Available' : '❌ Missing'}`);
+    console.log(`   window.appendMessage: ${typeof window.appendMessage === 'function' ? '✅ Available' : '❌ Missing'}`);
+    
+    console.log('\n═══════════════════════════════════════════');
+    
+    // Check for issues
+    if (allMessages.length > 0 && welcomeContainer) {
+        const welcomeStyles = window.getComputedStyle(welcomeContainer);
+        if (welcomeStyles.display !== 'none' && welcomeStyles.opacity !== '0') {
+            console.log('\n⚠️  WARNING: Messages exist but welcome is still showing!');
+            console.log('   Attempting to force hide...');
+            
+            // Force hide
+            welcomeContainer.style.display = 'none';
+            welcomeContainer.style.opacity = '0';
+            welcomeContainer.style.visibility = 'hidden';
+            welcomeContainer.classList.add('hidden');
+            
+            // Force input to bottom
+            inputArea.classList.remove('centered');
+            inputArea.style.position = 'fixed';
+            inputArea.style.bottom = '60px';
+            inputArea.style.top = 'auto';
+            
+            console.log('   ✅ Force hide applied!');
+        }
+    }
+}
+
+// Add keyboard shortcut for debugging
+document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey && e.shiftKey && e.key === 'D') {
+        e.preventDefault();
+        debugChatState();
+    }
+});
+
+console.log('🐛 Debug mode loaded! Press Ctrl+Shift+D or click the debug button to check state');
+    </script>
+    <footer class="footer">
+        &copy; 2026  Secure AI Bot. All rights reserved.
+    </footer>
+</body>
+    <script>
+        // Prevent old authenticated pages from rendering via browser back/forward cache
+        window.addEventListener('pageshow', function (event) {
+            if (event.persisted || window.performance?.navigation?.type === 2) {
+                window.location.replace('/myapp/login/');
+            }
+        });
+    </script>
+</html>

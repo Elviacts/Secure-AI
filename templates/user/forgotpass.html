@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reset Password</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/home/css/login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .password-requirements {
+            text-align: left;
+            margin: 10px 0;
+            font-size: 0.8em;
+        }
+        .requirement-title {
+            margin: 5px 0;
+            color: #c0f0c0;
+            font-weight: 500;
+        }
+        .requirement-list {
+            list-style: none;
+            padding: 0;
+            margin: 5px 0;
+        }
+        .requirement-list li {
+            padding: 2px 0;
+            color: #ff6b6b;
+            transition: color 0.3s ease;
+        }
+        .requirement-list li.met-rule {
+            color: #7aff7a;
+        }
+        .countdown-text {
+            color: #ffa500;
+            font-weight: 500;
+            margin-left: 5px;
+        }
+        .alert {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            text-align: center;
+        }
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .alert-warning {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        .password-toggle {
+            position: absolute;
+            right: 10px;
+            top: 67%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #666;
+        }
+        .input-group {
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="particle-canvas"></canvas>
+    <div class="login-container">
+        <div class="step-form">
+            <h2 class="login-title">Reset Password</h2>
+
+            <!-- Display Django messages -->
+            <!-- {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                <div class="alert alert-{% if message.tags == 'error' %}error{% else %}{{ message.tags }}{% endif %}">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %} -->
+
+            <form class="login-form" action="/myapp/verifyotp_forgotpass/" method="post" id="reset-password-form">
+                {% csrf_token %}
+
+                <div class="input-group">
+                    <label for="otp">OTP</label>
+                    <input type="text" id="otp" name="entered_otp" placeholder="Enter the OTP sent to your email" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="new-password">New Password</label>
+                    <input type="password" id="new-password" name="new_password" placeholder="Enter your new password" required>
+                    <span class="password-toggle" id="new-password-toggle">
+                        <i class="fas fa-eye"></i>
+                    </span>
+                </div>
+
+                <!-- Password Requirements -->
+                <div class="password-requirements">
+                    <p class="requirement-title">Password must contain:</p>
+                    <ul class="requirement-list">
+                        <li id="rule-length" class="unmet-rule">At least 8 characters</li>
+                        <li id="rule-uppercase" class="unmet-rule">At least one uppercase letter (A-Z)</li>
+                        <li id="rule-lowercase" class="unmet-rule">At least one lowercase letter (a-z)</li>
+                        <li id="rule-number" class="unmet-rule">At least one number (0-9)</li>
+                        <li id="rule-special" class="unmet-rule">At least one special character (!@#$%^&* etc.)</li>
+                    </ul>
+                </div>
+
+                <div class="input-group">
+                    <label for="confirm-new-password">Confirm New Password</label>
+                    <input type="password" id="confirm-new-password" name="confirm_new_password" placeholder="Confirm your new password" required>
+                    <span class="password-toggle" id="confirm-password-toggle">
+                        <i class="fas fa-eye"></i>
+                    </span>
+                </div>
+
+                <button type="submit" class="login-button" id="reset-button">Reset Password</button>
+
+                <p class="switch-form-text">
+                    <a href="#" id="resend-otp-link">Resend OTP</a>
+                    <span id="countdown-timer" class="countdown-text" style="display: none;"></span>
+                </p>
+                <p class="switch-form-text">
+                    <a href="/myapp/login/">Back to Login</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Password visibility toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const newPasswordToggle = document.getElementById('new-password-toggle');
+            const newPasswordInput = document.getElementById('new-password');
+            const confirmPasswordToggle = document.getElementById('confirm-password-toggle');
+            const confirmPasswordInput = document.getElementById('confirm-new-password');
+
+            // New password toggle
+            newPasswordToggle.addEventListener('click', function() {
+                const type = newPasswordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                newPasswordInput.setAttribute('type', type);
+                this.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+            });
+
+            // Confirm password toggle
+            confirmPasswordToggle.addEventListener('click', function() {
+                const type = confirmPasswordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                confirmPasswordInput.setAttribute('type', type);
+                this.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+            });
+
+            // Password validation
+            newPasswordInput.addEventListener('input', validatePassword);
+
+            // Form submission validation
+            document.getElementById('reset-password-form').addEventListener('submit', function(e) {
+                const newPassword = document.getElementById('new-password').value;
+                const confirmPassword = document.getElementById('confirm-new-password').value;
+
+                if (newPassword !== confirmPassword) {
+                    e.preventDefault();
+                    alert('Passwords do not match!');
+                    return false;
+                }
+
+                if (!isPasswordValid(newPassword)) {
+                    e.preventDefault();
+                    alert('Please ensure your password meets all the requirements.');
+                    return false;
+                }
+
+                return true;
+            });
+
+            // Resend OTP functionality
+            document.getElementById('resend-otp-link').addEventListener('click', function(e) {
+                e.preventDefault();
+                resendOTP();
+            });
+
+            // Start countdown timer if needed
+            startCountdownTimer();
+        });
+
+        function validatePassword() {
+            const password = document.getElementById('new-password').value;
+
+            // Check length
+            const lengthRule = document.getElementById('rule-length');
+            if (password.length >= 8) {
+                lengthRule.classList.add('met-rule');
+                lengthRule.classList.remove('unmet-rule');
+            } else {
+                lengthRule.classList.remove('met-rule');
+                lengthRule.classList.add('unmet-rule');
+            }
+
+            // Check uppercase
+            const uppercaseRule = document.getElementById('rule-uppercase');
+            if (/[A-Z]/.test(password)) {
+                uppercaseRule.classList.add('met-rule');
+                uppercaseRule.classList.remove('unmet-rule');
+            } else {
+                uppercaseRule.classList.remove('met-rule');
+                uppercaseRule.classList.add('unmet-rule');
+            }
+
+            // Check lowercase
+            const lowercaseRule = document.getElementById('rule-lowercase');
+            if (/[a-z]/.test(password)) {
+                lowercaseRule.classList.add('met-rule');
+                lowercaseRule.classList.remove('unmet-rule');
+            } else {
+                lowercaseRule.classList.remove('met-rule');
+                lowercaseRule.classList.add('unmet-rule');
+            }
+
+            // Check numbers
+            const numberRule = document.getElementById('rule-number');
+            if (/[0-9]/.test(password)) {
+                numberRule.classList.add('met-rule');
+                numberRule.classList.remove('unmet-rule');
+            } else {
+                numberRule.classList.remove('met-rule');
+                numberRule.classList.add('unmet-rule');
+            }
+
+            // Check special characters
+            const specialRule = document.getElementById('rule-special');
+            if (/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password)) {
+                specialRule.classList.add('met-rule');
+                specialRule.classList.remove('unmet-rule');
+            } else {
+                specialRule.classList.remove('met-rule');
+                specialRule.classList.add('unmet-rule');
+            }
+        }
+
+        function isPasswordValid(password) {
+            return password.length >= 8 &&
+                   /[A-Z]/.test(password) &&
+                   /[a-z]/.test(password) &&
+                   /[0-9]/.test(password) &&
+                   /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password);
+        }
+
+        function resendOTP() {
+            const resendLink = document.getElementById('resend-otp-link');
+            const countdownTimer = document.getElementById('countdown-timer');
+
+            // Disable resend link temporarily
+            resendLink.style.pointerEvents = 'none';
+            resendLink.style.opacity = '0.6';
+
+            // Show loading state
+            const originalText = resendLink.textContent;
+            resendLink.textContent = 'Sending...';
+
+            fetch('/myapp/resend_otp_password_reset/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCookie('csrftoken')
+                },
+                body: JSON.stringify({})
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('New OTP sent successfully! Check your email.');
+                    startCountdownTimer(60); // Start 60-second countdown
+                } else {
+                    alert('Error: ' + data.message);
+                    // Re-enable resend link
+                    resendLink.style.pointerEvents = 'auto';
+                    resendLink.style.opacity = '1';
+                    resendLink.textContent = originalText;
+                }
+            })
+            .catch(error => {
+                alert('Error resending OTP. Please try again.');
+                // Re-enable resend link
+                resendLink.style.pointerEvents = 'auto';
+                resendLink.style.opacity = '1';
+                resendLink.textContent = originalText;
+            });
+        }
+
+        function startCountdownTimer(duration = 60) {
+            const resendLink = document.getElementById('resend-otp-link');
+            const countdownTimer = document.getElementById('countdown-timer');
+
+            let timeLeft = duration;
+
+            // Disable resend link
+            resendLink.style.pointerEvents = 'none';
+            resendLink.style.opacity = '0.6';
+
+            // Show countdown timer
+            countdownTimer.style.display = 'inline';
+            countdownTimer.textContent = `(${timeLeft}s)`;
+
+            const countdownInterval = setInterval(function() {
+                timeLeft--;
+                countdownTimer.textContent = `(${timeLeft}s)`;
+
+                if (timeLeft <= 0) {
+                    clearInterval(countdownInterval);
+                    countdownTimer.style.display = 'none';
+                    resendLink.style.pointerEvents = 'auto';
+                    resendLink.style.opacity = '1';
+                }
+            }, 1000);
+        }
+
+        // CSRF token helper function
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+    </script>
+
+    <script src="/static/home/js/login-bg.js"></script>
+</body>
+</html>

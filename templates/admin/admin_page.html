@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>DarkPan - Bootstrap 5 Admin Template</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@500;700&display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="/static/home/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="/static/home/css/admin_style.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container-fluid position-relative d-flex p-0">
+        <!-- Spinner Start -->
+        <div id="spinner" class="show bg-dark position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                <span class="sr-only">Loading...</span>
+            </div>
+        </div>
+        <!-- Spinner End -->
+
+
+        <!-- Sidebar Start -->
+        <div class="sidebar pe-4 pb-3">
+            <nav class="navbar bg-secondary navbar-dark">
+                <a href="/myapp/admin_page/" class="navbar-brand mx-4 mb-3">
+                    <h3 class="text-primary"><i class="fa fa-user-edit me-2"></i>Admin Panel</h3>
+                </a>
+                <div class="d-flex align-items-center ms-4 mb-4">
+                    <div class="position-relative">
+                        <img class="rounded-circle" src="/static/home/img/terminator.jpg" alt="" style="width: 40px; height: 40px;">
+                        <div class="bg-success rounded-circle border border-2 border-white position-absolute end-0 bottom-0 p-1"></div>
+                    </div>
+                    <div class="ms-3">
+                        <h6 class="mb-0">Secure</h6>
+                        <span>Admin</span>
+                    </div>
+                </div>
+                <div class="navbar-nav w-100">
+                    <a href="/myapp/admin_page/" class="nav-item nav-link active"><i class="fa fa-tachometer-alt me-2"></i>Dashboard</a>
+                    <a href="/myapp/verify_user/" class="nav-item nav-link"><i class="fa fa-user"></i>Manage Users</a>
+                    <a href="/myapp/feedbackview_admin/" class="nav-item nav-link"><i class="fa fa-keyboard me-2"></i>Feedback View</a>
+                    <a href="/myapp/complaint_view_admin/" class="nav-item nav-link"><i class="fa fa-table me-2"></i>Complaint View</a>
+                    <div class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"><i class="far fa-file-alt me-2"></i>Hidden</a>
+                        <div class="dropdown-menu bg-transparent border-0">
+                            <a href="/myapp/changepass_admin/" class="dropdown-item">Change password</a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+        <!-- Sidebar End -->
+
+
+        <!-- Content Start -->
+        <div class="content">
+            <!-- Navbar Start -->
+            <nav class="navbar navbar-expand bg-secondary navbar-dark sticky-top px-4 py-0">
+                <a href="/myapp/admin_page/" class="navbar-brand d-flex d-lg-none me-4">
+                    <h2 class="text-primary mb-0"><i class="fa fa-user-edit"></i></h2>
+                </a>
+                <a href="#" class="sidebar-toggler flex-shrink-0">
+                    <i class="fa fa-bars"></i>
+                </a>
+                <div class="navbar-nav align-items-center ms-auto">
+                    <div class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                            <img class="rounded-circle me-lg-2" src="/static/home/img/terminator.jpg" alt="" style="width: 40px; height: 40px;">
+                            <span class="d-none d-lg-inline-flex">Secure</span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end bg-secondary border-0 rounded-0 rounded-bottom m-0">
+                            <a href="/myapp/logoutall/" class="dropdown-item">Log Out</a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+            <!-- Navbar End -->
+
+
+            <!-- Dashboard Metrics Start -->
+            <div class="container-fluid pt-4 px-4">
+                <div class="row g-4">
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="bg-secondary rounded d-flex align-items-center justify-content-center p-4">
+                            <div class="text-center">
+                                <i class="fa fa-users fa-3x text-primary mb-2"></i>
+                                <p class="mb-2">Total Users</p>
+                                <h6 class="mb-0">{{ userc }}</h6>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="bg-secondary rounded d-flex align-items-center justify-content-center p-4">
+                            <div class="text-center">
+                                <i class="fa fa-comments fa-3x text-primary mb-2"></i>
+                                <p class="mb-2">Total Chats</p>
+                                <h6 class="mb-0">{{ total_chats }}</h6>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="bg-secondary rounded d-flex align-items-center justify-content-center p-4">
+                            <div class="text-center">
+                                <i class="fa fa-star fa-3x text-primary mb-2"></i>
+                                <p class="mb-2">Avg Rating</p>
+                                <h6 class="mb-0">{{ avg_rating }}/5</h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Dashboard Metrics End -->
+
+
+            <!-- API & System Stats Start -->
+            <div class="container-fluid pt-4 px-4">
+                <div class="row g-4">
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="bg-secondary rounded d-flex align-items-center justify-content-center p-4">
+                            <div class="text-center">
+                                <i class="fa fa-server fa-3x text-primary mb-2"></i>
+                                <p class="mb-2">Messages Today</p>
+                                <h6 class="mb-0">{{ today_messages }}</h6>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="bg-secondary rounded d-flex align-items-center justify-content-center p-4">
+                            <div class="text-center">
+                                <i class="fa fa-tachometer-alt fa-3x text-primary mb-2"></i>
+                                <p class="mb-2">Tokens Est. Today</p>
+                                <h6 class="mb-0">{{ today_tokens }}</h6>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="bg-secondary rounded d-flex align-items-center justify-content-center p-4">
+                            <div class="text-center">
+                                <i class="fa fa-align-left fa-3x text-primary mb-2"></i>
+                                <p class="mb-2">Avg Message Length</p>
+                                <h6 class="mb-0">{{ avg_message_length }}</h6>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+            <!-- API & System Stats End -->
+
+
+            <!-- System Overview Start -->
+            <div class="container-fluid pt-4 px-4">
+                <div class="row g-4">
+                    <div class="col-sm-12 col-xl-6">
+                        <div class="bg-secondary text-center rounded p-4">
+                            <div class="d-flex align-items-center justify-content-between mb-4">
+                                <h6 class="mb-0">System Statistics</h6>
+                            </div>
+                            <div class="text-start">
+                                <p><strong>Total API Calls:</strong> {{ total_api_calls }}</p>
+                                <p><strong>Total Tokens Used:</strong> {{ total_tokens }}</p>
+                                <p><strong>Avg Message Length:</strong> {{ avg_message_length }} chars</p>
+                                <p><strong>Feedback Count:</strong> {{ total_feedback }}</p>
+                                <p><strong>Complaints:</strong> {{ total_complaints }}</p>
+                                <p><strong>Chat Sessions:</strong> {{ total_chat_sessions }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-xl-6">
+                        <div class="bg-secondary text-center rounded p-4">
+                            <div class="d-flex align-items-center justify-content-between mb-4">
+                                <h6 class="mb-0">Today's Activity</h6>
+                            </div>
+                            <div class="text-start">
+                                <p><strong>Messages Today:</strong> {{ today_messages }}</p>
+                                <p><strong>Tokens Est. Today:</strong> {{ today_tokens }}</p>
+                                <p><strong>Avg Message Length:</strong> {{ avg_message_length }} chars</p>
+                                <p><strong>Active Users:</strong> {{ userc }}</p>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- System Overview End -->
+
+
+            <!-- Recent Messages Start -->
+            <div class="container-fluid pt-4 px-4">
+                
+            </div>
+            <!-- Recent Messages End -->
+                    </div>
+                </div>
+            </div>
+            <!-- Recent Sales End -->
+
+
+            <!-- Widgets Start -->
+            <div class="container-fluid pt-4 px-4">
+                
+            </div>
+            <!-- Widgets End -->
+
+
+            <!-- Footer Start -->
+            <div class="container-fluid pt-4 px-4">
+                <div class="bg-secondary rounded-top p-4">
+                    <div class="row">
+                        <div class="col-12 col-sm-6 text-center text-sm-start">
+                            &copy; <a href="#">Secure AI</a>, All Right Reserved.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Footer End -->
+        </div>
+        <!-- Content End -->
+    </div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/chart/chart.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="lib/tempusdominus/js/moment.min.js"></script>
+    <script src="lib/tempusdominus/js/moment-timezone.min.js"></script>
+    <script src="lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="/static/home/js/admin.js"></script>
+    <script>
+        // Prevent browser back/forward cache from showing stale admin dashboard content after logout
+        window.addEventListener('pageshow', function (event) {
+            if (event.persisted || window.performance?.navigation?.type === 2) {
+                window.location.replace('/myapp/login/');
+            }
+        });
+    </script>
+</body>
+
+</html>

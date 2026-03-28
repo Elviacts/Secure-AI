@@ -1,0 +1,451 @@
+/* Universal Box-Sizing Reset */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* General Body and Container Styling */
+body {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    background: url('/static/home/img/Weird mountain.png') no-repeat center center fixed;
+    background-size: cover;
+    color: #e0e0e0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden; /* Prevent overall page scrollbars */
+    flex-direction: column;
+}
+
+@keyframes gradientBG {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.login-title {
+    color: #a0f0a0; /* Slightly lighter green for better contrast */
+    text-shadow: 0 0 8px rgba(160, 240, 160, 0.8);
+}
+
+/* Adjust input labels and text for better visibility */
+.input-group label {
+    color: #c0f0c0;
+    text-shadow: 0 0 5px rgba(192, 240, 192, 0.7);
+}
+
+/* Adjust input text color */
+.input-group input[type="text"],
+.input-group input[type="email"],
+.input-group input[type="tel"],
+.input-group input[type="password"] {
+    color: #e0e0e0;
+    background-color: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.input-group input[type="text"]:focus,
+.input-group input[type="email"]:focus,
+.input-group input[type="tel"]:focus,
+.input-group input[type="password"]:focus {
+    border-color: #a0f0a0;
+    background-color: rgba(0, 0, 0, 0.5);
+    outline: none;
+}
+
+/* Adjust button colors for better visibility */
+.login-button {
+    background-color: transparent;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    padding: 10px 20px;
+    font-size: 0.95em;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease, opacity 0.3s ease;
+    margin-top: 30px;
+}
+
+.login-button:hover:not(:disabled) {
+    background-color: #7aff7a;
+    color: #0d011c;
+    transform: translateY(-2px);
+}
+
+.login-button:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.login-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: transparent;
+    border-color: rgba(255, 255, 255, 0.3);
+    color: rgba(255, 255, 255, 0.3);
+}
+
+#particle-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.login-container {
+    position: relative;
+    z-index: 10;
+    background-color: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 25px;
+    padding: 25px; 
+    box-shadow: none;
+    text-align: center;
+    width: 100%;
+    max-width: 450px; /* Matching signup page max-width */
+    border: none;
+    box-sizing: border-box;
+    
+    overflow-y: auto; /* Enable scrollbar if content overflows */
+    max-height: 95vh; /* Limit height to viewport */
+    margin: 0 auto; /* Center horizontally */
+}
+
+.login-title {
+    color: #7aff7a; /* Matching signup title color */
+    margin-bottom: 15px;
+    font-size: 1.8em; 
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Form Styling */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px; 
+    padding-bottom: 0; 
+}
+
+.input-group {
+    text-align: left;
+    position: relative; 
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px; 
+    font-size: 0.85em; 
+    color: #e0e0e0;
+    font-weight: 500;
+}
+
+.input-group input[type="text"],
+.input-group input[type="email"],
+.input-group input[type="tel"], /* Added for consistency if you use phone numbers */
+.input-group input[type="password"] {
+    width: 100%;
+    padding: 8px 10px; 
+    font-size: 0.9em; 
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    color: #ffffff;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+    box-sizing: border-box;
+}
+
+/* Specific padding for password input to make space for the eye icon */
+.input-group input[type="password"] {
+    padding-right: 35px; 
+}
+
+.input-group input[type="text"]::placeholder,
+.input-group input[type="email"]::placeholder,
+.input-group input[type="tel"]::placeholder,
+.input-group input[type="password"]::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.input-group input[type="text"]:focus,
+.input-group input[type="email"]:focus,
+.input-group input[type="tel"]:focus,
+.input-group input[type="password"]:focus {
+    border-color: #7aff7a;
+    background-color: rgba(0, 0, 0, 0.35);
+    outline: none;
+}
+
+/* Error/Success Messages */
+.error-message {
+    color: #ff6b6b; /* Red for errors */
+    margin-top: 8px; 
+    font-size: 0.8em; 
+    text-align: center;
+    min-height: 1.2em;
+}
+
+.success-message { /* For success messages */
+    color: #7aff7a; /* Green for success */
+    margin-top: 8px; 
+    font-size: 0.8em; 
+    text-align: center;
+    min-height: 1.2em;
+}
+
+/* Login Button */
+.login-button {
+    background-color: transparent;
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px; 
+    font-size: 0.95em; 
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease, opacity 0.3s ease;
+    margin-top: 0px; /* Further reduced margin to move button higher */
+}
+
+.login-button:hover:not(:disabled) {
+    background-color: #5ce65c;
+    transform: translateY(-2px);
+}
+
+.login-button:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.login-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: #7aff7a;
+}
+
+/* Switch Form Text (for forgot password, sign up links) */
+.switch-form-text {
+    color: #e0e0e0;
+    font-size: 0.8em; 
+    margin-top: 10px; /* Adjust spacing between links */
+}
+
+.switch-form-text:first-of-type { /* Adjust margin for "Forgot password" */
+    margin-top: 8px; 
+}
+
+.switch-form-text a {
+    color: #7aff7a; /* Green for links */
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.switch-form-text a:hover {
+    color: #5ce65c;
+    text-decoration: underline;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 600px) {
+    .login-container {
+        padding: 20px 15px; 
+        margin: 10px;
+        max-height: 90vh; 
+    }
+
+    .login-title {
+        font-size: 1.5em;
+    }
+
+    .input-group input {
+        padding: 7px 9px;
+    }
+
+    .login-button {
+        padding: 9px 18px;
+        font-size: 0.9em;
+    }
+
+    .error-message,
+    .success-message,
+    .switch-form-text,
+    .input-group label {
+        font-size: 0.7em; 
+    }
+}
+
+/* CSS for Password Toggle Icon */
+.password-toggle {
+    position: absolute;
+    right: 10px; 
+    top: 70%;
+    transform: translateY(-50%); 
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 1em;
+    transition: color 0.2s ease;
+    z-index: 2; 
+}
+
+.password-toggle:hover {
+    color: #7aff7a;
+}
+
+/* OTP Verification Container Styling */
+.otp-verification-container {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.otp-title {
+    color: #7aff7a;
+    margin-bottom: 15px;
+    font-size: 1.6em;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.otp-description {
+    color: #e0e0e0;
+    margin-bottom: 20px;
+    font-size: 0.9em;
+    line-height: 1.4;
+}
+
+.verify-otp-button {
+    background-color: transparent;
+    color: #ffffff;
+    border: 2px solid #7aff7a;
+    padding: 10px 20px;
+    font-size: 0.95em;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+    margin-top: 15px;
+    width: 100%;
+}
+
+.verify-otp-button:hover:not(:disabled) {
+    background-color: #7aff7a;
+    color: #0d011c;
+    transform: translateY(-2px);
+}
+
+.verify-otp-button:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.verify-otp-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: rgba(122, 255, 122, 0.3);
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Resend OTP Link Styling */
+#resend-login-otp-link {
+    color: #7aff7a;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+    cursor: pointer;
+}
+
+#resend-login-otp-link:hover {
+    color: #5ce65c;
+    text-decoration: underline;
+}
+
+#resend-login-otp-link.disabled {
+    color: #888;
+    cursor: not-allowed;
+    text-decoration: none;
+    pointer-events: none;
+}
+
+/* Countdown Timer Styling */
+.countdown-text {
+    color: #ff6b6b;
+    font-size: 0.9em;
+    margin-left: 5px;
+}
+
+/* Ensure OTP container is properly displayed */
+#login-otp-container {
+    display: none;
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Scrollbar Styling for Webkit browsers (Chrome, Safari, Edge) */
+.login-container::-webkit-scrollbar {
+    width: 8px; 
+}
+
+.login-container::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05); 
+    border-radius: 10px;
+}
+
+.login-container::-webkit-scrollbar-thumb {
+    background: rgba(122, 255, 122, 0.3); 
+    border-radius: 10px;
+    border: 2px solid transparent; 
+    background-clip: padding-box; 
+}
+
+.login-container::-webkit-scrollbar-thumb:hover {
+}
+background: rgba(122, 255, 122, 0.5);
+}
+
+.step-form {
+display: none;
+}
+.step-form.active {
+display: block;
+}
+.password-requirements {
+text-align: left;
+margin: 10px 0;
+font-size: 0.8em;
+}
+.requirement-title {
+margin: 5px 0;
+color: #c0f0c0;
+font-weight: 500;
+}
+.requirement-list {
+list-style: none;
+padding: 0;
+margin: 5px 0;
+}
+.requirement-list li {
+padding: 2px 0;
+color: #ff6b6b;
+}
+.requirement-list li.met-rule {
+color: #7aff7a;

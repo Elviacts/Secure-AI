@@ -1,0 +1,240 @@
+/* Basic Reset & Body Styling for feedback.php */
+body {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    background:
+        linear-gradient(rgba(0, 50, 100, 0.2), rgba(0, 30, 80, 0.3)),
+        url('/static/home/img/mountains.png') center/cover no-repeat fixed;
+    color: #ffffff;
+    display: flex; /* Keeps the feedback container centered */
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden; /* Prevents body scroll */
+    position: relative;
+}
+
+/* Basic styling for the container */
+.feedback-container {
+    background-color: rgba(255, 255, 255, 0.05); /* Slightly visible background */
+    backdrop-filter: blur(10px); /* Frosted glass effect */
+    -webkit-backdrop-filter: blur(10px); /* For Safari */
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    width: 90%;
+    max-width: 600px;
+    color: #e0e0e0; /* Light text color */
+    margin: 50px auto;
+    max-height: calc(100vh - 100px); /* Adjust based on your top/bottom margins (50px top + 50px bottom) */
+    overflow-y: auto; /* Adds scrollbar when content overflows vertically */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* --- MODIFIED: Align children (including form groups) to the left --- */
+}
+
+/* Scrollbar styling for Webkit browsers */
+.feedback-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.feedback-container::-webkit-scrollbar-track {
+    background: transparent; /* Track is fully transparent */
+    border-radius: 10px;
+}
+
+.feedback-container::-webkit-scrollbar-thumb {
+    background-color: transparent; /* Thumb is fully transparent initially */
+    border-radius: 10px;
+}
+
+.feedback-container::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(0, 123, 255, 0.2); /* Subtle blue appears only on hover */
+}
+
+
+h2 {
+    text-align: center; /* Heading remains centered */
+    width: 100%; /* Ensure heading takes full width for centering */
+    color: #fff;
+    margin-bottom: 25px;
+    font-size: 1.8em;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.form-group {
+    margin-bottom: 20px;
+    width: 100%; /* Ensure form groups take full width to contain labels/inputs */
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #c0c0c0;
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+    width: calc(100% - 20px); /* Account for padding */
+    padding: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    background-color: rgba(0, 0, 0, 0.3);
+    color: #fff;
+    font-size: 1em;
+    transition: border-color 0.3s ease;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+textarea:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2), 0 0 8px rgba(0, 123, 255, 0.5);
+}
+
+textarea {
+    resize: vertical;
+}
+
+button[type="submit"] {
+    display: block;
+    width: 100%;
+    padding: 12px 20px;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.4);
+}
+
+button[type="submit"]:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 123, 255, 0.6);
+}
+
+button[type="submit"]:active {
+    transform: translateY(0);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* Feedback message styling */
+.message {
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.message.success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.message.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* --- Icon-based Radio Button Styles --- */
+/* Hide the actual radio input */
+.icon-options input[type="radio"] {
+    display: none;
+}
+
+.icon-options label {
+    display: inline-block;
+    cursor: pointer;
+    padding: 10px 15px;
+    margin: 5px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background-color: rgba(255, 255, 255, 0.08);
+    transition: all 0.3s ease;
+    color: #ccc;
+    font-size: 1.8em;
+    text-align: center;
+    min-width: 50px;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.icon-options label i {
+    pointer-events: none;
+}
+
+/* Style for selected radio option */
+.icon-options input[type="radio"]:checked + label {
+    background-color: rgba(0, 123, 255, 0.2);
+    border-color: rgba(0, 123, 255, 0.5);
+    color: #fff;
+    box-shadow: 0 0 10px rgba(0, 123, 255, 0.4);
+    transform: scale(1.05);
+}
+
+/* Hover effect for labels */
+.icon-options label:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.4);
+    color: #eee;
+}
+
+/* Specific styling for star rating */
+.rating-group.icon-options label {
+    font-size: 1.5em;
+    min-width: 40px;
+    padding: 8px 20px;
+}
+
+/* Stars order (1 to 5 from left to right) and alignment */
+.rating-group.icon-options {
+    display: flex;
+    flex-direction: row-reverse; /* For visual order 1 to 5 if HTML is 5 to 1 */
+    justify-content: flex-start; /* Aligns stars to the left within their container */
+    gap: 5px;
+}
+
+/* Star rating fill on hover/selection */
+.rating-group.icon-options input[type="radio"] + label i {
+    color: #ccc;
+}
+
+.rating-group.icon-options input[type="radio"]:checked ~ label i,
+.rating-group.icon-options input[type="radio"]:hover ~ label i,
+.rating-group.icon-options label:hover i {
+    color: gold;
+    text-shadow: 0 0 8px rgba(255, 215, 0, 0.8);
+}
+
+.message {
+    padding: 10px 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-align: center;
+    color: #fff; /* Default text color */
+}
+
+.message.success {
+    background-color: #28a745; /* Green for success */
+    border: 1px solid #218838;
+}
+
+.message.error {
+    background-color: #dc3545; /* Red for error */
+    border: 1px solid #c82333;
+}

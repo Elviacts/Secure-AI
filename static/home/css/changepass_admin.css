@@ -1,0 +1,106 @@
+
+        .password-input-wrapper {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: var(--light);
+            z-index: 10;
+        }
+
+        .password-toggle:hover {
+            color: var(--primary);
+        }
+
+        .password-rules-list {
+            margin-top: 10px;
+            padding: 10px;
+            background: rgba(108, 114, 147, 0.1);
+            border-radius: 5px;
+        }
+
+        .password-rule {
+            margin: 5px 0;
+            font-size: 13px;
+            color: var(--light);
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .password-rule::before {
+            content: "✗";
+            color: #F44336;
+            font-weight: bold;
+            margin-right: 8px;
+            font-size: 14px;
+        }
+
+        .password-rule.satisfied {
+            color: #4CAF50;
+            text-decoration: line-through;
+        }
+
+        .password-rule.satisfied::before {
+            content: "✓";
+            color: #4CAF50;
+        }
+
+        .password-strength-bar {
+            height: 5px;
+            margin-top: 10px;
+            background: rgba(108, 114, 147, 0.2);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .password-strength-fill {
+            height: 100%;
+            width: 0%;
+            transition: all 0.3s ease;
+            border-radius: 3px;
+        }
+
+        .strength-weak {
+            width: 33%;
+            background: #F44336;
+        }
+
+        .strength-medium {
+            width: 66%;
+            background: #FF9800;
+        }
+
+        .strength-strong {
+            width: 100%;
+            background: #4CAF50;
+        }
+
+        .password-strength-text {
+            font-size: 12px;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+
+        .input-with-icon {
+            padding-right: 45px !important;
+        }
+
+        .match-indicator {
+            font-size: 13px;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+
+        .match-success {
+            color: #4CAF50;
+        }
+
+        .match-error {
+            color: #F44336;
+        }

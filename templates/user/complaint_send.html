@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Forward</title>
+    <link rel="stylesheet" href="/static/home/css/complaint_send.css">
+    <link rel="stylesheet" href="/static/home/css/chatbot.css">
+    <link <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar" id="main-navbar">
+        <div class="nav-brand">Secure AI</div>
+        <ul class="nav-links">
+            <li><a href="/myapp/phishing_link/">Check Links</a></li>
+            <li><a href="/myapp/userhome">Chatbot</a></li>
+            <li class="dropdown-nav-item">
+                <a href="#" class="dropdown-trigger">
+                    More <i class="fas fa-chevron-down dropdown-arrow"></i>
+                </a>
+                <div class="dropdown-nav-menu">
+                    <a href="/myapp/complaint_view_user" class="dropdown-nav-link">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span>My Complaints</span>
+                    </a>
+                    <a href="/myapp/changepass_user/" class="dropdown-nav-link">
+                        <i class="fas fa-key"></i>
+                        <span>Change Password</span>
+                    </a>
+                    <a href="/myapp/feedback" class="dropdown-nav-link">
+                        <i class="fas fa-comment-dots"></i>
+                        <span>Feedback</span>
+                    </a>
+                </div>
+            </li>
+        </ul>
+        <div class="profile-dropdown-container">
+            <div id="profile-indicator" style="padding: 8px 9px; cursor: pointer;">
+                {% if data.photo %}
+                    <img src="/media/{{ data.photo }}" alt="Profile Photo" style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover; margin-right: 8px; vertical-align: middle;">
+                {% else %}
+                    <i class="fas fa-user-circle" style="font-size: 1.5em; margin-right: 8px; vertical-align: middle;"></i>
+                {% endif %}
+                <span id="profile-username">{{ data.Fname }}</span>
+                <i class="fas fa-chevron-down profile-chevron"></i>
+            </div>
+            <div id="profile-dropdown-content" class="profile-dropdown-menu">
+                <button id="logout-button" class="profile-dropdown-link">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="complaint-container">
+        <h1 class="complaint-title">Complaint Forward</h1>
+
+        <!-- 🔥 Display Django messages -->
+        <!-- {% if messages %}
+            {% for message in messages %}
+                <p class="{% if message.tags == 'success' %}success-message{% else %}error-message{% endif %}" style="display: block;">
+                    {{ message }}
+                </p>
+            {% endfor %}
+        {% endif %} -->
+
+        <form class="complaintsend-form" action="/myapp/complaint_user/" method="post">
+            {% csrf_token %}
+
+            <div class="input-group">
+                <label for="complaint-sendbox">Complaint</label>
+                <textarea id="complaint-sendbox" name="complaint" class="complaint-sendbox" placeholder="Enter your complaint here..." rows="10" required minlength="10" maxlength="1000"></textarea>
+                <div class="char-counter">
+                    <span id="char-count">0</span> / 1000 characters
+                </div>
+            </div>
+
+            <button type="submit" class="send-button">Send</button>
+            <p id="errorMessage" class="error-message"></p>
+            <p id="successMessage" class="success-message"></p>
+        </form>
+    </div>
+    <script src="/static/home/js/complaint_send.js"></script>
+    <script src="/static/home/js/chatbot.js"></script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+/* ========================================
+   MESSAGE ACTIONS & UI - SIMPLIFIED CLEAN BUBBLES
+   No buttons, no mode badges, minimal design
+   ======================================== */
+
+/* Basic message layout */
+.chat-message {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    max-width: 80%;
+    align-items: flex-start;
+    animation: messageSlideIn 0.4s ease;
+}
+
+.chat-message.user-message {
+    flex-direction: row-reverse;
+    margin-left: auto;
+}
+
+.chat-message.bot-message {
+    margin-right: auto;
+}
+
+/* Avatar - Keep small and subtle */
+.message-avatar {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.bot-message .message-avatar {
+    background: rgba(102, 126, 234, 0.3);
+    border-color: rgba(102, 126, 234, 0.4);
+}
+
+.user-message .message-avatar {
+    background: rgba(120, 0, 200, 0.3);
+    border-color: rgba(150, 0, 255, 0.4);
+}
+
+/* Message bubble - Small, clean, glassmorphism */
+.message-content {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 18px;
+    padding: 14px 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    max-width: 100%;
+}
+
+.user-message .message-content {
+    background: rgba(120, 0, 200, 0.25);
+    border-color: rgba(150, 0, 255, 0.3);
+    border-bottom-right-radius: 6px;
+}
+
+.bot-message .message-content {
+    border-bottom-left-radius: 6px;
+}
+
+/* Text inside bubble */
+.message-text {
+    color: rgba(255, 255, 255, 0.95);
+    line-height: 1.6;
+    word-wrap: break-word;
+    white-space: pre-wrap;
+    font-size: 1em;
+}
+
+/* Remove all headers, badges, and actions */
+.message-header,
+.message-actions,
+.message-mode-badge,
+.pdf-info-badge {
+    display: none !important;
+}
+
+/* Typing indicator - Keep simple */
+.typing-indicator {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    max-width: 80%;
+    margin-bottom: 20px;
+}
+
+.typing-indicator .message-content {
+    padding: 14px 16px;
+    min-width: 80px;
+}
+
+.typing-dots span {
+    width: 8px;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 50%;
+    display: inline-block;
+    animation: typing 1.4s infinite;
+}
+
+.typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typing {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.7; }
+    30% { transform: translateY(-8px); opacity: 1; }
+}
+
+@keyframes messageSlideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .chat-message {
+        max-width: 88%;
+    }
+    .message-avatar {
+        width: 32px;
+        height: 32px;
+        font-size: 16px;
+    }
+    .message-content {
+        padding: 12px 14px;
+        border-radius: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .chat-message {
+        max-width: 95%;
+    }
+    .message-content {
+        padding: 10px 12px;
+        border-radius: 12px;
+    }
+}
+
+/* ========================================
+   ANIMATIONS FOR HIGHLIGHTED ELEMENTS
+   ======================================== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-10px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes bounceIn {
+  0% { transform: scale(0.8); opacity: 0; }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 10px rgba(0, 255, 157, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(0, 255, 157, 0.6); }
+}
+
+/* Apply subtle animations */
+.terminal-command {
+  animation: fadeIn 0.5s ease, pulseGlow 2s infinite;
+}
+
+.cve-badge {
+  animation: bounceIn 0.3s ease;
+}
+
+.alert-note {
+  animation: slideInLeft 0.4s ease;
+}

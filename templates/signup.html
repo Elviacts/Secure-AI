@@ -1,0 +1,72 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Secure AI - Sign Up</title>
+        <link rel="stylesheet" href="/static/home/css/signup.css">
+        <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    </head>
+    <div>
+        <div class="signup-container">
+            <h1 class="signup-title">Create Account</h1>
+            {% if signup_error %}
+                <div class="error-message" id="signup-error-message">{{ signup_error }}</div>
+            {% endif %}
+            <form class="signup-form" action="/myapp/signpost/" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="input-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required autocomplete="name" pattern="[a-zA-Z\s]+" title="Only letters and spaces are allowed">
+                    <span id="name-error" class="error-message" style="display: none;"></span>
+                </div>
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required autocomplete="new-username" pattern="[a-zA-Z0-9]{4,}">
+                </div>
+                <div class="input-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required autocomplete="email">
+                </div>
+                <div class="input-group">
+                    <label for="phone_number">Phone Number</label>
+                    <input type="tel" id="phone_number" name="phone_number" autocomplete="tel"
+ required>
+                </div>
+                <div class="input-group">
+                    <label for="Upload_photo">Upload Image</label>
+                    <input type="file" class="Upload_photo" name="photo" id="upload-photo" accept="image/*" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required autocomplete="new-password">
+                    <span class="password-toggle" id="password-toggle">
+                        <i class="fas fa-eye"></i>
+                    </span>
+                    <div id="password-strength"></div>
+                    <div id="password-rules" class="password-rules-list">
+                        <p id="rule-length" class="password-rule">Minimum 8 characters</p>
+                        <p id="rule-uppercase" class="password-rule">At least one uppercase letter</p>
+                        <p id="rule-lowercase" class="password-rule">At least one lowercase letter</p>
+                        <p id="rule-number" class="password-rule">At least one number</p>
+                        <p id="rule-special" class="password-rule">At least one special character</p>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="confirm_password">Confirm Password</label>
+                    <input type="password" id="confirm_password" name="confirm_password" required autocomplete="new-password">
+                </div>
+
+                <button type="submit" class="signup-button">Sign Up</button>
+
+                <p class="switch-form-text">Already have an account? <a href="/myapp/login/">Login here</a></p>
+            </form>
+        </div>
+
+        </div>
+
+        <script src="/static/home/js/signup.js"></script>
+    </body>
+    </html>

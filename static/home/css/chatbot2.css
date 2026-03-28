@@ -1,0 +1,414 @@
+/* ========================================
+   CHATBOT2.CSS - FIXES & ENHANCEMENTS
+   Part 2 of chatbot.css - Import after main CSS
+   ======================================== */
+
+/* ========================================
+   FIX: WELCOME CONTAINER Z-INDEX & POSITIONING
+   ======================================== */
+.welcome-container {
+    position: fixed; /* Changed from absolute to fixed */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    max-width: 700px;
+    width: 90%;
+    opacity: 1;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    pointer-events: none;
+    z-index: 10; /* Add z-index to ensure it's above mode selector */
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.welcome-container.hidden {
+    opacity: 0;
+    transform: translate(-50%, -40%);
+    pointer-events: none;
+}
+
+/* ========================================
+   FIX: INPUT AREA POSITIONING DYNAMICS
+   ======================================== */
+.chat-input-area {
+    padding: 0 20px 20px;
+    background: transparent;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+    z-index: 100; /* Ensure input is above messages */
+}
+
+.chat-input-area.centered {
+    position: fixed;
+    top: 70%; /* Increased from 60% - moves input lower */
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    width: 90%;
+    max-width: 900px;
+}
+
+/* When not centered (has messages) */
+.chat-input-area:not(.centered) {
+    position: fixed;
+    bottom: 60px; /* Fixed position at bottom */
+    left: 50%;
+    transform: translateX(-50%);
+    animation: slideUp 0.4s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 20px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+/* ========================================
+   FIX: MAIN CONTENT AREA ADJUSTMENTS
+   ======================================== */
+.main-content {
+    margin-left: 0;
+    padding-left: 80px;
+    transition: all 0.3s ease;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start; /* Changed from center to flex-start */
+    padding-top: 100px;
+    padding-bottom: 150px; /* Increased to accommodate fixed input */
+    position: relative;
+    overflow-y: auto;
+}
+
+/* ========================================
+   FIX: CHAT MESSAGES CONTAINER
+   ======================================== */
+.chat-messages {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+    margin-bottom: 20px;
+    width: 100%;
+    max-width: 900px;
+    min-height: calc(100vh - 250px); /* Ensure enough space */
+}
+
+/* Center welcome state */
+.chat-messages.empty-state {
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh;
+}
+
+/* ========================================
+   FIX: MODE SELECTOR POSITIONING
+   ======================================== */
+.mode-selector {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(30px) saturate(180%);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 25px;
+    width: fit-content;
+    margin: 0 auto 20px auto; /* Added margin-bottom */
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    position: relative;
+    z-index: 50; /* Lower than welcome container */
+}
+
+/* ========================================
+   ENHANCED: INPUT ROW STICKY BOTTOM
+   ======================================== */
+.input-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(40px) saturate(180%);
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 30px;
+    padding: 8px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+/* ========================================
+   FIX: FOOTER SPACING
+   ======================================== */
+.footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 8px 0;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(30px) saturate(180%);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    color: rgba(255, 255, 255, 0.6);
+    text-align: center;
+    font-size: 0.75em;
+    z-index: 90; /* Lower than input area */
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* ========================================
+   RESPONSIVE FIXES
+   ======================================== */
+@media (max-width: 768px) {
+    .welcome-container {
+        max-width: 90%;
+        padding: 20px;
+    }
+    
+    .welcome-message {
+        font-size: 1.8em;
+    }
+    
+    .welcome-subtitle {
+        font-size: 1em;
+    }
+    
+    .chat-input-area.centered {
+        top: 65%;
+        width: 95%;
+    }
+    
+    .chat-input-area:not(.centered) {
+        bottom: 50px;
+        width: 95%;
+        padding: 0 10px 10px;
+    }
+    
+    .main-content {
+        padding-left: 15px;
+        padding-right: 15px;
+        padding-bottom: 120px;
+    }
+    
+    .chat-messages {
+        padding: 15px;
+        min-height: calc(100vh - 200px);
+    }
+}
+
+@media (max-width: 480px) {
+    .welcome-container {
+        padding: 15px;
+    }
+    
+    .welcome-message {
+        font-size: 1.5em;
+    }
+    
+    .chat-input-area.centered {
+        top: 70%;
+    }
+    
+    .mode-selector {
+        flex-direction: column;
+        width: 100%;
+        gap: 8px;
+    }
+    
+    .mode-label {
+        justify-content: center;
+    }
+}
+
+/* ========================================
+   UTILITY: SCROLL INDICATOR
+   ======================================== */
+.scroll-indicator {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.8em;
+    animation: bounce 2s infinite;
+    display: none;
+}
+
+.chat-messages:not(.empty-state) .scroll-indicator {
+    display: block;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateX(-50%) translateY(0);
+    }
+    40% {
+        transform: translateX(-50%) translateY(-5px);
+    }
+    60% {
+        transform: translateX(-50%) translateY(-3px);
+    }
+}
+
+/* ========================================
+   ANIMATION: SMOOTH TRANSITIONS
+   ======================================== */
+.chat-message {
+    animation: messageSlideIn 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes messageSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ========================================
+   VISUAL ENHANCEMENT: GLOW EFFECTS
+   ======================================== */
+.user-message {
+    box-shadow: 0 8px 24px rgba(0, 120, 255, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1),
+                0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.bot-message {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1),
+                0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+/* ========================================
+   CLEANUP: REMOVE CONFLICTING STYLES
+   ======================================== */
+/* Remove conflicting inline styles from chatbot.html */
+.chat-input-area {
+    /* Ensure our styles override any inline/other styles */
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Enhanced Typing Indicator - Claude Style */
+.typing-indicator-enhanced {
+    align-self: flex-start;
+    margin-right: auto;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(30px) saturate(180%);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    color: #ffffff;
+    padding: 16px 20px;
+    border-radius: 20px;
+    border-bottom-left-radius: 5px;
+    max-width: 70%;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1),
+                0 0 0 1px rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    animation: messageSlideIn 0.4s ease;
+}
+
+.thinking-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(255, 255, 255, 0.95);
+    font-weight: 600;
+    font-size: 0.9em;
+    margin-bottom: 10px;
+}
+
+.thinking-icon {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.thinking-text {
+    color: rgba(200, 200, 200, 0.85);
+    font-size: 0.95em;
+    line-height: 1.7;
+    text-align: left;
+}
+
+.thinking-sentence {
+    display: inline;
+    animation: thinkingPulse 3s ease-in-out infinite;
+}
+
+.thinking-sentence:nth-child(1) { animation-delay: 0s; }
+.thinking-sentence:nth-child(2) { animation-delay: 0.6s; }
+.thinking-sentence:nth-child(3) { animation-delay: 1.2s; }
+.thinking-sentence:nth-child(4) { animation-delay: 1.8s; }
+
+@keyframes thinkingPulse {
+    0%, 100% {
+        opacity: 0.45;
+        filter: brightness(0.65);
+    }
+    50% {
+        opacity: 1;
+        filter: brightness(1.4);
+    }
+}
+
+.thinking-progress {
+    height: 3px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 12px;
+}
+
+.thinking-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg,
+        rgba(255, 255, 255, 0.4),
+        rgba(255, 255, 255, 1),
+        rgba(255, 255, 255, 0.4)
+    );
+    border-radius: 2px;
+    animation: progressSlide 2s ease-in-out infinite;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+}
+
+@keyframes progressSlide {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(400%); }
+}

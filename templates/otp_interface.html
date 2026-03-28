@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>OTP Verification</title>
+    <link rel="stylesheet" href="/static/home/css/signup.css">
+</head>
+<body>
+    <div class="signup-container">
+        <!-- OTP Verification Form -->
+        <form class="signup-form" action="/myapp/verifyotp/" method="post">
+            {% csrf_token %}
+            <div id="otp-verification-container" class="otp-verification-container">
+                <h2 class="otp-title">Verify Your Email</h2>
+                <p class="otp-description">Please enter the 6-digit OTP sent to your email address.</p>
+
+                <div class="input-group">
+                    <label for="otp-input">OTP Code</label>
+                    <input type="text" id="otp-input" name="entered_otp" maxlength="6" required>
+                </div>
+
+                <button type="submit" id="verify-otp-button" class="verify-otp-button">Verify OTP</button>
+
+                <!-- Display messages if any -->
+                {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <p class="switch-form-text">
+                    Didn't receive the OTP?
+                    <a href="#" id="resend-otp-link">Resend OTP</a>
+                    <span id="countdown-timer" class="countdown-text" style="display: none;">(60s)</span>
+                </p>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const resendOtpLink = document.getElementById('resend-otp-link');
+            const countdownTimer = document.getElementById('countdown-timer');
+
+            // Create a simple form to submit for resend OTP
+            resendOtpLink.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                // Create a form dynamically
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = '/myapp/resend_otp/';
+
+                // Add CSRF token
+                const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+                const csrfInput = document.createElement('input');
+                csrfInput.type = 'hidden';
+                csrfInput.name = 'csrfmiddlewaretoken';
+                csrfInput.value = csrfToken;
+                form.appendChild(csrfInput);
+
+                // Submit the form
+                document.body.appendChild(form);
+                form.submit();
+
+                // Start countdown to prevent spam
+                startCountdown(60);
+            });
+
+            function startCountdown(seconds) {
+                let timeLeft = seconds;
+                countdownTimer.style.display = 'inline';
+                resendOtpLink.style.pointerEvents = 'none';
+                resendOtpLink.style.color = 'gray';
+                resendOtpLink.style.textDecoration = 'none';
+
+                const countdownInterval = setInterval(function() {
+                    countdownTimer.textContent = `(${timeLeft}s)`;
+                    timeLeft--;
+
+                    if (timeLeft < 0) {
+                        clearInterval(countdownInterval);
+                        countdownTimer.style.display = 'none';
+                        resendOtpLink.style.pointerEvents = 'auto';
+                        resendOtpLink.style.color = '';
+                        resendOtpLink.style.textDecoration = 'underline';
+                    }
+                }, 1000);
+            }
+
+            // Start initial countdown
+            startCountdown(60);
+        });
+    </script>
+
+    <script src="/static/home/js/signup.js"></script>
+    <script src="/static/home/js/login-bg.js"></script>
+</body>
+</html>

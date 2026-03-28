@@ -1,0 +1,280 @@
+/* Universal Box-Sizing Reset */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* General Body and Container Styling */
+body {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    /* Background image provision: uncomment and set your image URL below */
+    background-image: url('/static/home/img/wp13697936-ghost-of-tsushima-tree-wallpapers.png');
+    background-color: #0d011c;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: #e0e0e0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.changepass-container {
+    background-color: rgba(255, 255, 255, 0.04); /* More transparent */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 25px;
+    padding: 25px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    width: 100%;
+    max-width: 450px;
+    border: 1px solid rgba(255, 255, 255, 0.15); /* Slightly lighter border */
+    box-sizing: border-box;
+    overflow-y: auto;
+    max-height: 95vh;
+}
+
+.changepass-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 0;
+}
+
+.changepass-title {
+    color: #7aff7a;
+    margin-bottom: 15px;
+    font-size: 1.8em;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.input-group {
+    text-align: left;
+    position: relative;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.85em;
+    color: #e0e0e0;
+    font-weight: 500;
+}
+
+.input-group input[type="password"],
+.input-group input[type="text"]{
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 0.9em;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    color: #ffffff;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+    box-sizing: border-box;
+}
+
+/* Specific padding for password input to make space for the eye icon */
+.input-group input[type="password"] {
+    /* ADJUSTED: Slightly less padding on the right to bring text closer if needed, or if icon is small */
+    padding-right: 35px;
+}
+
+.input-group input[type="password"]::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.input-group input[type="password"]:focus {
+    border-color: #7aff7a;
+    background-color: rgba(0, 0, 0, 0.35);
+    outline: none;
+}
+
+/* Password Strength Indicator */
+#password-strength {
+    margin-top: 5px;
+    font-size: 0.75em;
+    font-weight: 500;
+    color: #ccc;
+    text-align: right;
+}
+
+/* Styling for the Password Rule List */
+.password-rules-list {
+    margin-top: 8px;
+    font-size: 0.75em;
+    text-align: left;
+    color: rgba(255, 255, 255, 0.85); /* Increased visibility */
+    padding-left: 0;
+}
+
+.password-rule {
+    margin-bottom: 2px;
+    line-height: 1.2;
+    transition: all 0.3s ease;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.password-rule.met-rule {
+    color: #7aff7a;
+    text-decoration: line-through;
+    opacity: 0.8;
+}
+
+.password-rule.unmet-rule {
+    color: #ff6b6b;
+    text-decoration: none;
+    opacity: 1;
+}
+
+.error-message {
+    color: #ff6b6b;
+    margin-top: 8px;
+    font-size: 0.8em;
+    text-align: center;
+    min-height: 1.2em;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 10px;
+    top: 39px;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 1em;
+    transition: color 0.2s ease;
+    z-index: 2;
+}
+
+.password-toggle:hover {
+    color: #7aff7a;
+}
+
+.changepass-button {
+    background-color: transparent;
+    color: inherit;
+    border: none;
+    padding: 10px 20px;
+    font-size: 0.95em;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease, opacity 0.3s ease;
+    margin-top: 6px;
+}
+
+.changepass-button:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+.changepass-button:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.changepass-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: transparent;
+}
+
+.otp-verification-container {
+    margin-top: 20px;
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.04);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.otp-title {
+    color: #7aff7a;
+    margin-bottom: 10px;
+    font-size: 1.5em;
+    font-weight: 700;
+}
+
+.otp-description {
+    color: #e0e0e0;
+    font-size: 0.9em;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+/* Verify OTP Button */
+.verify-otp-button {
+    background-color: transparent;
+    color: #7aff7a;
+    border: 1px solid #7aff7a;
+    padding: 10px 20px;
+    font-size: 0.95em;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 15px 0;
+    width: 100%;
+}
+
+.verify-otp-button:hover:not(:disabled) {
+    background-color: rgba(122, 255, 122, 0.1);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+.verify-otp-button:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.verify-otp-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* OTP Input Field */
+#otp-input {
+    letter-spacing: 5px;
+    text-align: center;
+    font-size: 1.2em;
+}
+
+/* OTP Success Message */
+#otp-success-message {
+    color: #7aff7a;
+    margin-top: 10px;
+    font-size: 0.85em;
+    text-align: center;
+    min-height: 1.2em;
+}
+
+/* Resend OTP Link */
+.resend-otp-text {
+    color: #e0e0e0;
+    font-size: 0.8em;
+    margin-top: 15px;
+}
+
+.resend-otp-link {
+    color: #7aff7a;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.resend-otp-link:hover {
+    color: #5ce65c;
+    text-decoration: underline;
+}
+
+/* New CSS for countdown timer */
+.countdown-text {
+    font-size: 0.9em;
+    color: #8BC34A;
+    font-weight: bold;
+    margin-left: 5px;
+}

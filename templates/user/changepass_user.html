@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Change Password</title>
+    <link rel="stylesheet" href="/static/home/css/changepass_user.css">
+    <link rel="stylesheet" href="/static/home/css/chatbot.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar" id="main-navbar">
+        <div class="nav-brand">Secure AI</div>
+        <ul class="nav-links">
+            <li><a href="/myapp/phishing_link/">Check Links</a></li>
+            <li><a href="/myapp/userhome">Chatbot</a></li>
+            <li class="dropdown-nav-item">
+                <a href="#" class="dropdown-trigger">
+                    More <i class="fas fa-chevron-down dropdown-arrow"></i>
+                </a>
+                <div class="dropdown-nav-menu">
+                    <a href="/myapp/complaint_view_user" class="dropdown-nav-link">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span>My Complaints</span>
+                    </a>
+                    <a href="/myapp/changepass_user/" class="dropdown-nav-link">
+                        <i class="fas fa-key"></i>
+                        <span>Change Password</span>
+                    </a>
+                    <a href="/myapp/feedback" class="dropdown-nav-link">
+                        <i class="fas fa-comment-dots"></i>
+                        <span>Feedback</span>
+                    </a>
+                </div>
+            </li>
+        </ul>
+        <div class="profile-dropdown-container">
+            <div id="profile-indicator" style="padding: 8px 9px; cursor: pointer;">
+                {% if data.photo %}
+                    <img src="/media/{{ data.photo }}" alt="Profile Photo" style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover; margin-right: 8px; vertical-align: middle;">
+                {% else %}
+                    <i class="fas fa-user-circle" style="font-size: 1.5em; margin-right: 8px; vertical-align: middle;"></i>
+                {% endif %}
+                <span id="profile-username">{{ data.Fname }}</span>
+                <i class="fas fa-chevron-down profile-chevron"></i>
+            </div>
+            <div id="profile-dropdown-content" class="profile-dropdown-menu">
+                <button id="logout-button" class="profile-dropdown-link">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="changepass-container">
+        <h1 class="changepass-title">Change password</h1>
+        {% if messages %}
+            {% for message in messages %}
+                <div class="django-message {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+        <form class="changepass-form" action="/myapp/user_change_POST/" enctype="multipart/form-data" method="post">
+            {% csrf_token %}
+            <div class="input-group">
+                <label for="old_password">Old password</label>
+                <input type="password" id="old_password" name="old" required autocomplete="current-password">
+            </div>
+
+            <div class="input-group">
+                <label for="password">New password</label>
+                <input type="password" id="password" name="new" required autocomplete="new-password">
+                <span class="password-toggle" id="password-toggle">
+                    <i class="fas fa-eye"></i>
+                </span>
+                <div id="password-strength"></div>
+                <div id="password-rules" class="password-rules-list">
+                    <p id="rule-length" class="password-rule">Minimum 8 characters</p>
+                    <p id="rule-uppercase" class="password-rule">At least one uppercase letter</p>
+                    <p id="rule-lowercase" class="password-rule">At least one lowercase letter</p>
+                    <p id="rule-number" class="password-rule">At least one number</p>
+                    <p id="rule-special" class="password-rule">At least one special character</p>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="confirm_password">Confirm Password</label>
+                <input type="password" id="confirm_password" name="new1" required autocomplete="new-password">
+            </div>
+
+            <button type="submit" class="changepass-button">Change</button>
+        </form>
+    </div>
+    <script src="/static/home/js/changepass_user.js"></script>
+    <script src="/static/home/js/signup.js"></script>
+</body>
+</html>

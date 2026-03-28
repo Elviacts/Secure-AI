@@ -1,0 +1,315 @@
+/* Complaint Reply Specific Styles - Matching Admin Panel Theme */
+:root {
+    --primary: #EB1616;
+    --secondary: #191C24;
+    --light: #6C7293;
+    --dark: #000000;
+}
+
+/* Override Bootstrap form controls to match admin theme */
+.complaint-sendbox.form-control,
+textarea#complaint-sendbox {
+    width: 100% !important;
+    min-height: 200px !important;
+    padding: 12px 15px !important;
+    background: #191C24 !important;
+    border: 1px solid #191C24 !important;
+    border-radius: 0.25rem !important;
+    color: #6C7293 !important;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    resize: vertical !important;
+    transition: 0.5s !important;
+    font-family: 'Open Sans', 'Roboto', sans-serif !important;
+}
+
+textarea.complaint-sendbox:focus,
+textarea#complaint-sendbox:focus {
+    outline: none !important;
+    background: #191C24 !important;
+    border-color: #EB1616 !important;
+    color: #6C7293 !important;
+    box-shadow: none !important;
+}
+
+textarea.complaint-sendbox::placeholder,
+textarea#complaint-sendbox::placeholder {
+    color: #6C7293 !important;
+    opacity: 0.5 !important;
+}
+
+/* Form Label - Match admin style */
+label.form-label {
+    color: #6C7293 !important;
+    font-weight: 500 !important;
+    margin-bottom: 10px !important;
+    display: block !important;
+}
+
+/* Complaint Details Section */
+.complaint-details {
+    border-bottom: 1px solid rgba(108, 114, 147, 0.1);
+    padding-bottom: 20px;
+}
+
+.complaint-details p {
+    margin-bottom: 8px;
+}
+
+.complaint-details strong {
+    color: #fff !important;
+}
+
+.original-complaint {
+    border-left: 3px solid var(--primary);
+    background: #000000 !important;
+}
+
+.original-complaint p {
+    color: #6C7293 !important;
+}
+
+.original-complaint strong {
+    color: #fff !important;
+}
+
+/* Character Counter */
+.char-counter {
+    text-align: right;
+    color: #6C7293;
+    font-size: 13px;
+    margin-top: 8px;
+    font-weight: 400;
+}
+
+.char-counter #char-count {
+    font-weight: 600;
+    color: #fff;
+}
+
+.char-counter.warning {
+    color: #FF9800 !important;
+}
+
+.char-counter.warning #char-count {
+    color: #FF9800 !important;
+}
+
+.char-counter.danger {
+    color: #EB1616 !important;
+}
+
+.char-counter.danger #char-count {
+    color: #EB1616 !important;
+}
+
+/* Message Styles - Match admin alerts */
+.error-message {
+    color: #EB1616 !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    margin: 0 !important;
+    padding: 12px 20px !important;
+    background: rgba(235, 22, 22, 0.1) !important;
+    border: 1px solid rgba(235, 22, 22, 0.3) !important;
+    border-left: 4px solid #EB1616 !important;
+    border-radius: 0.25rem !important;
+    display: none !important;
+}
+
+.error-message.show {
+    display: block !important;
+    animation: slideDown 0.3s ease-out;
+}
+
+.success-message {
+    color: #4CAF50 !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    margin: 0 !important;
+    padding: 12px 20px !important;
+    background: rgba(76, 175, 80, 0.1) !important;
+    border: 1px solid rgba(76, 175, 80, 0.3) !important;
+    border-left: 4px solid #4CAF50 !important;
+    border-radius: 0.25rem !important;
+    display: none !important;
+}
+
+.success-message.show {
+    display: block !important;
+    animation: slideDown 0.3s ease-out;
+}
+
+/* Badge Styles - Match admin panel */
+.badge {
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    border-radius: 0.25rem;
+    text-transform: capitalize;
+}
+
+.badge.bg-warning {
+    background-color: #FFAB00 !important;
+    color: #000 !important;
+}
+
+.badge.bg-success {
+    background-color: #009688 !important;
+    color: #fff !important;
+}
+
+.badge.bg-danger {
+    background-color: #EB1616 !important;
+    color: #fff !important;
+}
+
+.badge.bg-info {
+    background-color: #00B0FF !important;
+    color: #fff !important;
+}
+
+/* Button Styles - Match admin panel buttons */
+.btn {
+    padding: 10px 20px;
+    font-size: 14px;
+    border-radius: 0.25rem;
+    transition: 0.5s;
+}
+
+.btn-primary {
+    background-color: #EB1616 !important;
+    border-color: #EB1616 !important;
+    color: #fff !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: #d01313 !important;
+    border-color: #d01313 !important;
+    color: #fff !important;
+}
+
+.btn-outline-primary {
+    color: #EB1616 !important;
+    border-color: #EB1616 !important;
+    background: transparent !important;
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+    background-color: #EB1616 !important;
+    color: #fff !important;
+    border-color: #EB1616 !important;
+}
+
+.btn-outline-secondary {
+    color: #6C7293 !important;
+    border-color: #6C7293 !important;
+    background: transparent !important;
+}
+
+.btn-outline-secondary:hover,
+.btn-outline-secondary:focus {
+    background-color: #6C7293 !important;
+    color: #fff !important;
+    border-color: #6C7293 !important;
+}
+
+/* Text Colors - Match admin panel */
+.text-light,
+.text-light p {
+    color: #6C7293 !important;
+}
+
+h6.mb-0,
+h6 {
+    color: #fff !important;
+    font-weight: 600 !important;
+}
+
+/* Background Colors */
+.bg-dark {
+    background-color: #000000 !important;
+}
+
+.bg-secondary {
+    background-color: #191C24 !important;
+}
+
+/* Spacing utilities */
+.gap-2 {
+    gap: 0.5rem !important;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .complaint-details .col-md-6 {
+        margin-bottom: 15px;
+    }
+
+    .d-flex.gap-2 {
+        flex-direction: column;
+    }
+
+    .d-flex.gap-2 .btn {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    textarea.complaint-sendbox,
+    textarea#complaint-sendbox {
+        min-height: 150px !important;
+    }
+}
+
+/* Animations */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Smooth transitions */
+* {
+    transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+button,
+.btn,
+a {
+    transition: all 0.5s ease;
+}
+
+/* Scrollbar styling for textarea (optional) */
+textarea.complaint-sendbox::-webkit-scrollbar {
+    width: 8px;
+}
+
+textarea.complaint-sendbox::-webkit-scrollbar-track {
+    background: #000000;
+    border-radius: 4px;
+}
+
+textarea.complaint-sendbox::-webkit-scrollbar-thumb {
+    background: #6C7293;
+    border-radius: 4px;
+}
+
+textarea.complaint-sendbox::-webkit-scrollbar-thumb:hover {
+    background: #EB1616;
+}

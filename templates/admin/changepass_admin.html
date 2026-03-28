@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Change Password - Admin Panel</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@500;700&display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="/static/home/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="/static/home/css/admin_style.css" rel="stylesheet">
+
+    <style>
+        .password-input-wrapper {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: var(--light);
+            z-index: 10;
+        }
+
+        .password-toggle:hover {
+            color: var(--primary);
+        }
+
+        .password-rules-list {
+            margin-top: 10px;
+            padding: 10px;
+            background: rgba(108, 114, 147, 0.1);
+            border-radius: 5px;
+        }
+
+        .password-rule {
+            margin: 5px 0;
+            font-size: 13px;
+            color: var(--light);
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .password-rule::before {
+            content: "✗";
+            color: #F44336;
+            font-weight: bold;
+            margin-right: 8px;
+            font-size: 14px;
+        }
+
+        .password-rule.satisfied {
+            color: #4CAF50;
+            text-decoration: line-through;
+        }
+
+        .password-rule.satisfied::before {
+            content: "✓";
+            color: #4CAF50;
+        }
+
+        .password-strength-bar {
+            height: 5px;
+            margin-top: 10px;
+            background: rgba(108, 114, 147, 0.2);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .password-strength-fill {
+            height: 100%;
+            width: 0%;
+            transition: all 0.3s ease;
+            border-radius: 3px;
+        }
+
+        .strength-weak {
+            width: 33%;
+            background: #F44336;
+        }
+
+        .strength-medium {
+            width: 66%;
+            background: #FF9800;
+        }
+
+        .strength-strong {
+            width: 100%;
+            background: #4CAF50;
+        }
+
+        .password-strength-text {
+            font-size: 12px;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+
+        .input-with-icon {
+            padding-right: 45px !important;
+        }
+
+        .match-indicator {
+            font-size: 13px;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+
+        .match-success {
+            color: #4CAF50;
+        }
+
+        .match-error {
+            color: #F44336;
+        }
+
+        /* Custom Message Styles */
+        .custom-message {
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            border: 1px solid;
+        }
+
+        .custom-message-success {
+            background: rgba(40, 167, 69, 0.1);
+            color: #28a745;
+            border-color: #28a745;
+        }
+
+        .custom-message-error {
+            background: rgba(220, 53, 69, 0.1);
+            color: #dc3545;
+            border-color: #dc3545;
+        }
+
+        .custom-message-info {
+            background: rgba(0, 123, 255, 0.1);
+            color: #007bff;
+            border-color: #007bff;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-fluid position-relative d-flex p-0">
+        <!-- Spinner Start -->
+        <div id="spinner" class="show bg-dark position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                <span class="sr-only">Loading...</span>
+            </div>
+        </div>
+        <!-- Spinner End -->
+
+
+        <!-- Sidebar Start -->
+        <div class="sidebar pe-4 pb-3">
+            <nav class="navbar bg-secondary navbar-dark">
+                <a href="/myapp/admin_page.html" class="navbar-brand mx-4 mb-3">
+                    <h3 class="text-primary"><i class="fa fa-user-edit me-2"></i>Admin Panel</h3>
+                </a>
+                <div class="d-flex align-items-center ms-4 mb-4">
+                    <div class="position-relative">
+                        <img class="rounded-circle" src="/static/home/img/terminator.jpg" alt="" style="width: 40px; height: 40px;">
+                        <div class="bg-success rounded-circle border border-2 border-white position-absolute end-0 bottom-0 p-1"></div>
+                    </div>
+                    <div class="ms-3">
+                        <h6 class="mb-0">Secure</h6>
+                        <span>Admin</span>
+                    </div>
+                </div>
+                <div class="navbar-nav w-100">
+                    <a href="/myapp/admin_page" class="nav-item nav-link"><i class="fa fa-tachometer-alt me-2"></i>Dashboard</a>
+                    <a href="/myapp/verify_user/" class="nav-item nav-link"><i class="fa fa-user me-2"></i>Manage Users</a>
+                    <a href="/myapp/feedbackview_admin/" class="nav-item nav-link"><i class="fa fa-keyboard me-2"></i>Feedback View</a>
+                    <a href="/myapp/complaint_view_admin/" class="nav-item nav-link"><i class="fa fa-table me-2"></i>Complaint View</a>
+                    <div class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle active" data-bs-toggle="dropdown"><i class="far fa-file-alt me-2"></i>Pages</a>
+                        <div class="dropdown-menu bg-transparent border-0">
+                            <a href="/myapp/changepass_admin/" class="dropdown-item active">Change Password</a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+        <!-- Sidebar End -->
+
+
+        <!-- Content Start -->
+        <div class="content" style="display: flex; flex-direction: column; min-height: 100vh;">
+            <!-- Navbar Start -->
+            <nav class="navbar navbar-expand bg-secondary navbar-dark sticky-top px-4 py-0">
+                <a href="/myapp/admin_page/" class="navbar-brand d-flex d-lg-none me-4">
+                    <h2 class="text-primary mb-0"><i class="fa fa-user-edit"></i></h2>
+                </a>
+                <a href="#" class="sidebar-toggler flex-shrink-0">
+                    <i class="fa fa-bars"></i>
+                </a>
+                <div class="navbar-nav align-items-center ms-auto">
+                    <div class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                            <img class="rounded-circle me-lg-2" src="/static/home/img/terminator.jpg" alt="" style="width: 40px; height: 40px;">
+                            <span class="d-none d-lg-inline-flex">Secure</span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end bg-secondary border-0 rounded-0 rounded-bottom m-0">
+                            <a href="/myapp/login/" class="dropdown-item">Log Out</a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+            <!-- Navbar End -->
+
+
+            <!-- Change Password Form Start -->
+            <div class="container-fluid pt-4 px-4" style="min-height: calc(100vh - 200px);">
+                <div class="row g-4">
+                    <div class="col-sm-12 col-xl-6 mx-auto">
+                        <div class="bg-secondary rounded h-100 p-4">
+                            <h6 class="mb-4">Change Password</h6>
+
+                            <!-- Messages -->
+                            {% if messages %}
+                            <div class="mb-3">
+                                {% for message in messages %}
+                                <div class="custom-message custom-message-{% if message.tags == 'error' %}error{% elif message.tags == 'success' %}success{% else %}info{% endif %}">
+                                    <i class="fa fa-{% if message.tags == 'error' %}exclamation-triangle{% elif message.tags == 'success' %}check-circle{% else %}info-circle{% endif %} me-2"></i>
+                                    {{ message }}
+                                </div>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+
+                            <!-- Old Password -->
+                            <form action="/myapp/changepass_admin_post/" method="post" enctype="multipart/form-data">
+                                {% csrf_token %}
+                            <div class="mb-3">
+                                <label for="oldPassword" class="form-label">Old Password</label>
+                                <div class="password-input-wrapper">
+                                    <input type="password" name="old" class="form-control input-with-icon" id="oldPassword" placeholder="Enter old password">
+                                    <span class="password-toggle" id="old-password-toggle">
+                                        <i class="fas fa-eye"></i>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- New Password -->
+                            <div class="mb-3">
+                                <label for="newPassword" class="form-label">New Password</label>
+                                <div class="password-input-wrapper">
+                                    <input type="password" name="new" class="form-control input-with-icon" id="newPassword" placeholder="Enter new password">
+                                    <span class="password-toggle" id="password-toggle">
+                                        <i class="fas fa-eye"></i>
+                                    </span>
+                                </div>
+
+                                <!-- Password Strength Bar -->
+                                <div class="password-strength-bar">
+                                    <div class="password-strength-fill" id="strength-bar"></div>
+                                </div>
+                                <div class="password-strength-text" id="strength-text"></div>
+
+                                <!-- Password Rules -->
+                                <div class="password-rules-list">
+                                    <p class="password-rule" id="rule-length">Minimum 8 characters</p>
+                                    <p class="password-rule" id="rule-uppercase">At least one uppercase letter</p>
+                                    <p class="password-rule" id="rule-lowercase">At least one lowercase letter</p>
+                                    <p class="password-rule" id="rule-number">At least one number</p>
+                                    <p class="password-rule" id="rule-special">At least one special character (!@#$%^&*)</p>
+                                </div>
+                            </div>
+
+                            <!-- Confirm Password -->
+                            <div class="mb-3">
+                                <label for="confirmPassword" class="form-label">Confirm Password</label>
+                                <div class="password-input-wrapper">
+                                    <input type="password" name="new1" class="form-control input-with-icon" id="confirmPassword" placeholder="Re-enter password">
+                                    <span class="password-toggle" id="confirm-password-toggle">
+                                        <i class="fas fa-eye"></i>
+                                    </span>
+                                </div>
+                                <div class="match-indicator" id="match-indicator"></div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100" onclick="return validateForm()">Change Password</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Change Password Form End -->
+
+
+            <!-- Footer Start -->
+            <div class="container-fluid pt-4 px-4 mt-auto">
+                <div class="bg-secondary rounded-top p-4">
+                    <div class="row">
+                        <div class="col-12 col-sm-6 text-center text-sm-start">
+                            &copy; <a href="#">Secure AI</a>, All Right Reserved.
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+            <!-- Footer End -->
+        </div>
+        <!-- Content End -->
+
+        <!-- Back to Top -->
+        <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+    </div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/chart/chart.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="lib/tempusdominus/js/moment.min.js"></script>
+    <script src="lib/tempusdominus/js/moment-timezone.min.js"></script>
+    <script src="lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="/static/home/js/admin.js"></script>
+
+    <script>
+        // Get all elements
+        const oldPasswordInput = document.getElementById('oldPassword');
+        const passwordInput = document.getElementById('newPassword');
+        const confirmPasswordInput = document.getElementById('confirmPassword');
+        const oldPasswordToggle = document.getElementById('old-password-toggle');
+        const passwordToggle = document.getElementById('password-toggle');
+        const confirmPasswordToggle = document.getElementById('confirm-password-toggle');
+        const strengthBar = document.getElementById('strength-bar');
+        const strengthText = document.getElementById('strength-text');
+        const matchIndicator = document.getElementById('match-indicator');
+
+        // Password rules elements
+        const ruleLength = document.getElementById('rule-length');
+        const ruleUppercase = document.getElementById('rule-uppercase');
+        const ruleLowercase = document.getElementById('rule-lowercase');
+        const ruleNumber = document.getElementById('rule-number');
+        const ruleSpecial = document.getElementById('rule-special');
+
+        // Toggle password visibility for old password
+        oldPasswordToggle.addEventListener('click', function() {
+            const icon = this.querySelector('i');
+            if (oldPasswordInput.type === 'password') {
+                oldPasswordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                oldPasswordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+
+        // Toggle password visibility for new password
+        passwordToggle.addEventListener('click', function() {
+            const icon = this.querySelector('i');
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+
+        // Toggle password visibility for confirm password
+        confirmPasswordToggle.addEventListener('click', function() {
+            const icon = this.querySelector('i');
+            if (confirmPasswordInput.type === 'password') {
+                confirmPasswordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                confirmPasswordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+
+        // Update rule status
+        function updateRuleStatus(element, satisfied) {
+            if (satisfied) {
+                element.classList.add('satisfied');
+            } else {
+                element.classList.remove('satisfied');
+            }
+        }
+
+        // Check password strength
+        function checkPasswordStrength(password) {
+            let strength = 0;
+            const checks = {
+                length: password.length >= 8,
+                uppercase: /[A-Z]/.test(password),
+                lowercase: /[a-z]/.test(password),
+                number: /[0-9]/.test(password),
+                special: /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~`]/.test(password)
+            };
+
+            Object.values(checks).forEach(check => {
+                if (check) strength++;
+            });
+
+            return { strength, checks };
+        }
+
+        // Password input validation
+        passwordInput.addEventListener('input', function() {
+            const password = this.value;
+            const { strength, checks } = checkPasswordStrength(password);
+
+            // Update rules
+            updateRuleStatus(ruleLength, checks.length);
+            updateRuleStatus(ruleUppercase, checks.uppercase);
+            updateRuleStatus(ruleLowercase, checks.lowercase);
+            updateRuleStatus(ruleNumber, checks.number);
+            updateRuleStatus(ruleSpecial, checks.special);
+
+            // Update strength bar
+            strengthBar.className = 'password-strength-fill';
+            if (password.length === 0) {
+                strengthBar.style.width = '0%';
+                strengthText.textContent = '';
+            } else if (strength <= 2) {
+                strengthBar.classList.add('strength-weak');
+                strengthText.textContent = 'Weak';
+                strengthText.style.color = '#F44336';
+            } else if (strength <= 4) {
+                strengthBar.classList.add('strength-medium');
+                strengthText.textContent = 'Medium';
+                strengthText.style.color = '#FF9800';
+            } else {
+                strengthBar.classList.add('strength-strong');
+                strengthText.textContent = 'Strong';
+                strengthText.style.color = '#4CAF50';
+            }
+
+            // Check password match
+            if (confirmPasswordInput.value) {
+                checkPasswordMatch();
+            }
+        });
+
+        // Confirm password match check
+        function checkPasswordMatch() {
+            const password = passwordInput.value;
+            const confirmPassword = confirmPasswordInput.value;
+
+            if (confirmPassword.length === 0) {
+                matchIndicator.textContent = '';
+                confirmPasswordInput.style.borderColor = '';
+                return;
+            }
+
+            if (password === confirmPassword) {
+                matchIndicator.textContent = '✓ Passwords match';
+                matchIndicator.className = 'match-indicator match-success';
+                confirmPasswordInput.style.borderColor = '#4CAF50';
+            } else {
+                matchIndicator.textContent = '✗ Passwords do not match';
+                matchIndicator.className = 'match-indicator match-error';
+                confirmPasswordInput.style.borderColor = '#F44336';
+            }
+        }
+
+        confirmPasswordInput.addEventListener('input', checkPasswordMatch);
+
+        // Validate form before submission
+        function validateForm() {
+            const oldPassword = oldPasswordInput.value;
+            const newPassword = passwordInput.value;
+            const confirmPassword = confirmPasswordInput.value;
+
+            if (!oldPassword || !newPassword || !confirmPassword) {
+                alert('Please fill in all fields');
+                return false;
+            }
+
+            const { strength, checks } = checkPasswordStrength(newPassword);
+
+            if (!checks.length) {
+                alert('Password must be at least 8 characters long');
+                return false;
+            }
+            if (!checks.uppercase) {
+                alert('Password must contain at least one uppercase letter');
+                return false;
+            }
+            if (!checks.lowercase) {
+                alert('Password must contain at least one lowercase letter');
+                return false;
+            }
+            if (!checks.number) {
+                alert('Password must contain at least one number');
+                return false;
+            }
+            if (!checks.special) {
+                alert('Password must contain at least one special character');
+                return false;
+            }
+
+            if (newPassword !== confirmPassword) {
+                alert('New password and confirm password do not match');
+                return false;
+            }
+
+            // If all validations pass, allow form submission
+            return true;
+        }
+
+        // Handle password change (for AJAX if needed later)
+        function handlePasswordChange() {
+            const oldPassword = oldPasswordInput.value;
+            const newPassword = passwordInput.value;
+            const confirmPassword = confirmPasswordInput.value;
+
+            if (!oldPassword || !newPassword || !confirmPassword) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            const { strength, checks } = checkPasswordStrength(newPassword);
+
+            if (!checks.length) {
+                alert('Password must be at least 8 characters long');
+                return;
+            }
+            if (!checks.uppercase) {
+                alert('Password must contain at least one uppercase letter');
+                return;
+            }
+            if (!checks.lowercase) {
+                alert('Password must contain at least one lowercase letter');
+                return;
+            }
+            if (!checks.number) {
+                alert('Password must contain at least one number');
+                return;
+            }
+            if (!checks.special) {
+                alert('Password must contain at least one special character');
+                return;
+            }
+
+            if (newPassword !== confirmPassword) {
+                alert('New password and confirm password do not match');
+                return;
+            }
+
+            // Here you would typically send the data to your server
+            alert('Password changed successfully!');
+
+            // Clear the form
+            oldPasswordInput.value = '';
+            passwordInput.value = '';
+            confirmPasswordInput.value = '';
+            matchIndicator.textContent = '';
+            strengthBar.style.width = '0%';
+            strengthText.textContent = '';
+
+            // Reset all rules
+            [ruleLength, ruleUppercase, ruleLowercase, ruleNumber, ruleSpecial].forEach(rule => {
+                rule.classList.remove('satisfied');
+            });
+        }
+    </script>
+</body>
+
+</html>

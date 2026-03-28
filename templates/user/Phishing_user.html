@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Link Checker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/home/css/chatbot.css">
+    <style>
+        /* Universal Box-Sizing Reset */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        /* General Body and Container Styling */
+        body {
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            background-image: url('/static/home/img/fish.jpg');
+            background-color: #0d011c;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: #e0e0e0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            overflow-x: hidden;
+            overflow-y: auto;
+            padding: 120px 20px 40px 20px;
+        }
+
+        /* Dropdown Menu Transparency Override */
+        .dropdown-nav-menu {
+            background-color: rgba(0, 0, 0, 0.85) !important;
+            backdrop-filter: blur(10px) !important;
+            -webkit-backdrop-filter: blur(10px) !important;
+        }
+
+        .profile-dropdown-menu {
+            background-color: rgba(0, 0, 0, 0.85) !important;
+            backdrop-filter: blur(10px) !important;
+            -webkit-backdrop-filter: blur(10px) !important;
+        }
+
+        .profile-dropdown-menu.show {
+            display: block !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+            transform: translateY(0) !important;
+            z-index: 9999 !important;
+        }
+
+        .phishing-container {
+            background-color: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            width: 100%;
+            max-width: 650px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            animation: fadeInUp 0.5s ease;
+            margin: 0 auto;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .phishing-title {
+            color: #7aff7a;
+            margin-bottom: 10px;
+            font-size: 2em;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .phishing-subtitle {
+            color: #b0b0b0;
+            margin-bottom: 25px;
+            font-size: 0.9em;
+            font-weight: 400;
+        }
+
+        .phishing-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .input-group {
+            text-align: left;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+            color: #e0e0e0;
+            font-weight: 500;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 1em;
+            z-index: 2;
+        }
+
+        .input-group input[type="text"],
+        .input-group input[type="url"] {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            font-size: 0.95em;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            color: #ffffff;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .input-group input[type="text"]:focus,
+        .input-group input[type="url"]:focus {
+            border-color: #7aff7a;
+            background-color: rgba(0, 0, 0, 0.35);
+            outline: none;
+            box-shadow: 0 0 10px rgba(122, 255, 122, 0.2);
+        }
+
+        .input-group input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .check-button {
+            background: linear-gradient(135deg, #7aff7a 0%, #5ce65c 100%);
+            color: #0d011c;
+            border: none;
+            padding: 14px 30px;
+            font-size: 1em;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(122, 255, 122, 0.3);
+        }
+
+        .check-button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(122, 255, 122, 0.4);
+        }
+
+        .check-button:active:not(:disabled) {
+            transform: translateY(1px);
+        }
+
+        .check-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .loading-spinner {
+            display: none;
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(13, 1, 28, 0.3);
+            border-top-color: #0d011c;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .result-container {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.04);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            text-align: left;
+            display: none;
+            animation: fadeInUp 0.4s ease;
+        }
+
+        .result-container.show {
+            display: block;
+        }
+
+        .result-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .result-icon {
+            font-size: 2em;
+        }
+
+        .result-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .result-safe {
+            color: #7aff7a;
+        }
+
+        .result-danger {
+            color: #ff6b6b;
+        }
+
+        .result-warning {
+            color: #ffd93d;
+        }
+
+        .result-description {
+            color: #b0b0b0;
+            font-size: 0.9em;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .result-details {
+            background-color: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .result-detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            align-items: flex-start;
+        }
+
+        .result-detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-detail-label {
+            color: #a0a0a0;
+            font-size: 0.85em;
+            font-weight: 500;
+            flex-shrink: 0;
+            margin-right: 15px;
+        }
+
+        .result-detail-value {
+            color: #e0e0e0;
+            font-size: 0.85em;
+            font-weight: 600;
+            text-align: right;
+            word-break: break-all;
+        }
+
+        .warning-list {
+            margin-top: 15px;
+            padding-left: 0;
+            list-style: none;
+        }
+
+        .warning-list li {
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            background-color: rgba(255, 107, 107, 0.1);
+            border-left: 3px solid #ff6b6b;
+            border-radius: 5px;
+            font-size: 0.85em;
+            color: #ffb3b3;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .warning-list li i {
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .info-box {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: rgba(122, 255, 122, 0.05);
+            border-radius: 10px;
+            border: 1px solid rgba(122, 255, 122, 0.2);
+        }
+
+        .info-box-title {
+            color: #7aff7a;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-box-text {
+            color: #b0b0b0;
+            font-size: 0.8em;
+            line-height: 1.5;
+        }
+
+        .check-another {
+            margin-top: 20px;
+            background-color: transparent;
+            color: #7aff7a;
+            border: 1px solid #7aff7a;
+            padding: 10px 20px;
+            font-size: 0.9em;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .check-another:hover {
+            background-color: rgba(122, 255, 122, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .risk-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75em;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .risk-critical {
+            background-color: rgba(255, 0, 0, 0.2);
+            color: #ff4444;
+            border: 1px solid #ff4444;
+        }
+
+        .risk-high {
+            background-color: rgba(255, 107, 107, 0.2);
+            color: #ff6b6b;
+            border: 1px solid #ff6b6b;
+        }
+
+        .risk-medium {
+            background-color: rgba(255, 217, 61, 0.2);
+            color: #ffd93d;
+            border: 1px solid #ffd93d;
+        }
+
+        .risk-low {
+            background-color: rgba(122, 255, 122, 0.2);
+            color: #7aff7a;
+            border: 1px solid #7aff7a;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 100px 15px 30px 15px;
+            }
+
+            .phishing-container {
+                padding: 25px;
+            }
+
+            .phishing-title {
+                font-size: 1.6em;
+            }
+
+            .result-detail-item {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .result-detail-value {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" id="main-navbar">
+        <div class="nav-brand">Secure AI</div>
+        <ul class="nav-links">
+            <li><a href="/myapp/phishing_link/">Check Links</a></li>
+            <li><a href="/myapp/userhome">Chatbot</a></li>
+            <li class="dropdown-nav-item">
+                <a href="#" class="dropdown-trigger">
+                    More <i class="fas fa-chevron-down dropdown-arrow"></i>
+                </a>
+                <div class="dropdown-nav-menu">
+                    <a href="/myapp/complaint_view_user" class="dropdown-nav-link">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span>My Complaints</span>
+                    </a>
+                    <a href="/myapp/changepass_user/" class="dropdown-nav-link">
+                        <i class="fas fa-key"></i>
+                        <span>Change Password</span>
+                    </a>
+                    <a href="/myapp/feedback" class="dropdown-nav-link">
+                        <i class="fas fa-comment-dots"></i>
+                        <span>Feedback</span>
+                    </a>
+                </div>
+            </li>
+        </ul>
+        <div class="profile-dropdown-container">
+            <div id="profile-indicator" style="display: flex; align-items: center; gap: 8px; color: white; font-weight: bold; padding: 8px 15px; border-radius: 25px; background: rgba(255, 255, 255, 0.12); cursor: pointer; user-select: none; transition: all 0.3s ease; border: 1px solid rgba(255, 255, 255, 0.15);">
+                {% if user.photo %}
+                    <img src="/media/{{ user.photo }}" alt="Profile Photo" style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover; margin-right: 8px;">
+                {% else %}
+                    <i class="fas fa-user-circle" style="font-size: 1.5em; margin-right: 8px;"></i>
+                {% endif %}
+                <span id="profile-username">{{ user.Fname }}</span>
+                <i class="fas fa-chevron-down profile-chevron"></i>
+            </div>
+            <div id="profile-dropdown-content" class="profile-dropdown-menu">
+                <a href="/myapp/logout/" id="logout-button" class="profile-dropdown-link" style="text-decoration: none; color: inherit;">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+    <div class="phishing-container">
+        <h1 class="phishing-title">
+            <i class="fas fa-shield-halved"></i>
+            Phishing Link Checker
+        </h1>
+        <p class="phishing-subtitle">Verify the safety of suspicious links before clicking</p>
+
+        <form method="post" action="/myapp/phishing_link_post/" class="phishing-form" id="phishingForm">
+            {% csrf_token %}
+            <div class="input-group">
+                <label for="link-input">Enter URL to Check</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-link input-icon"></i>
+                    <input
+                        type="url"
+                        id="link-input"
+                        name="url"
+                        placeholder="https://example.com"
+                        required
+                        autocomplete="off"
+                    >
+                </div>
+            </div>
+
+            <button type="submit" class="check-button" id="checkButton">
+                <i class="fas fa-magnifying-glass"></i>
+                <span id="buttonText">Check Link</span>
+                <div class="loading-spinner" id="loadingSpinner"></div>
+            </button>
+        </form>
+
+        <!-- Result Container (Hidden by default) -->
+        <div class="result-container" id="resultContainer">
+            <div class="result-header">
+                <i class="fas fa-circle-check result-icon result-safe" id="resultIcon"></i>
+                <h2 class="result-title result-safe" id="resultTitle">Safe Link</h2>
+            </div>
+
+            <p class="result-description" id="resultDescription">
+                This link appears to be safe. No phishing indicators detected.
+            </p>
+
+            <div class="result-details" id="resultDetails">
+                <div class="result-detail-item">
+                    <span class="result-detail-label">URL:</span>
+                    <span class="result-detail-value" id="checkedUrl">-</span>
+                </div>
+                <div class="result-detail-item">
+                    <span class="result-detail-label">Domain:</span>
+                    <span class="result-detail-value" id="domainName">-</span>
+                </div>
+                <div class="result-detail-item">
+                    <span class="result-detail-label">Protocol:</span>
+                    <span class="result-detail-value" id="protocol">-</span>
+                </div>
+                <div class="result-detail-item">
+                    <span class="result-detail-label">URL Length:</span>
+                    <span class="result-detail-value" id="urlLength">-</span>
+                </div>
+                <div class="result-detail-item">
+                    <span class="result-detail-label">Has IP Address:</span>
+                    <span class="result-detail-value" id="hasIPAddress">-</span>
+                </div>
+                <div class="result-detail-item">
+                    <span class="result-detail-label">URL Shortened:</span>
+                    <span class="result-detail-value" id="isShortened">-</span>
+                </div>
+                <div class="result-detail-item">
+                    <span class="result-detail-label">Subdomain Count:</span>
+                    <span class="result-detail-value" id="subdomainCount">-</span>
+                </div>
+                <div class="result-detail-item">
+                    <span class="result-detail-label">Suspicious Indicators:</span>
+                    <span class="result-detail-value" id="suspiciousIndicators">-</span>
+                </div>
+            </div>
+
+            <ul class="warning-list" id="warningList" style="display: none;">
+                <!-- Warning items will be added here dynamically -->
+            </ul>
+
+            <button type="button" class="check-another" id="checkAnother">
+                <i class="fas fa-rotate-right"></i> Check Another Link
+            </button>
+        </div>
+
+        <!-- Info Box -->
+        <div class="info-box">
+            <div class="info-box-title">
+                <i class="fas fa-lightbulb"></i>
+                Security Tips
+            </div>
+            <p class="info-box-text">
+                Always verify links before clicking. Look for HTTPS, check for misspellings,
+                and be cautious of urgent messages asking for personal information.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Profile dropdown toggle functionality
+        const profileIndicator = document.getElementById('profile-indicator');
+        const profileDropdown = document.getElementById('profile-dropdown-content');
+        const logoutButton = document.getElementById('logout-button');
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Toggle profile dropdown
+            profileIndicator.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const isOpen = profileDropdown.classList.contains('show');
+                if (isOpen) {
+                    profileDropdown.classList.remove('show');
+                    profileIndicator.classList.remove('active');
+                } else {
+                    profileDropdown.classList.add('show');
+                    profileIndicator.classList.add('active');
+                }
+            });
+
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!profileIndicator.contains(e.target) && !profileDropdown.contains(e.target)) {
+                    profileDropdown.classList.remove('show');
+                    profileIndicator.classList.remove('active');
+                }
+            });
+
+            // Handle logout
+            // Removed redundant JS handler - using anchor href="/myapp/logout/"
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!profileIndicator.contains(e.target) && !profileDropdown.contains(e.target)) {
+                profileDropdown.classList.remove('show');
+            }
+        });
+
+        // Handle logout
+        logoutButton.addEventListener('click', function(e) {
+            e.preventDefault();
+window.location.href = '/myapp/logoutall/';
+        });
+
+        // Form handling
+        const form = document.getElementById('phishingForm');
+        const checkButton = document.getElementById('checkButton');
+        const buttonText = document.getElementById('buttonText');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const resultContainer = document.getElementById('resultContainer');
+        const checkAnother = document.getElementById('checkAnother');
+        const linkInput = document.getElementById('link-input');
+
+        // Get CSRF token
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+        // Handle form submission with AJAX
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Show loading state
+            checkButton.disabled = true;
+            buttonText.textContent = 'Analyzing URL...';
+            loadingSpinner.style.display = 'block';
+            resultContainer.classList.remove('show');
+
+            // Get form data
+            const formData = new FormData(form);
+            const csrftoken = getCookie('csrftoken');
+
+            try {
+                // Send AJAX request
+                const response = await fetch('/myapp/phishing_link_post/', {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'X-CSRFToken': csrftoken,
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                });
+
+                const data = await response.json();
+                console.log('Response data:', data); // Debug log
+
+                // Check if response contains error
+                if (data.error) {
+                    throw new Error(data.error);
+                }
+
+                // Display result
+                displayResult(data);
+
+            } catch (error) {
+                console.error('Error details:', error);
+
+                // Show error result
+                displayResult({
+                    isSafe: false,
+                    url: linkInput.value,
+                    domain: linkInput.value,
+                    hasIPAddress: 'Unknown',
+                    protocol: 'Unknown',
+                    urlLength: 'Unknown',
+                    isShortened: 'Unknown',
+                    subdomainCount: 'Unknown',
+                    suspiciousIndicators: 'Unknown',
+                    warnings: ['An error occurred while checking the link. Please try again.']
+                });
+            } finally {
+                // Reset button state
+                checkButton.disabled = false;
+                buttonText.textContent = 'Check Link';
+                loadingSpinner.style.display = 'none';
+            }
+        });
+
+        // Display result function
+        function displayResult(data) {
+            const resultIcon = document.getElementById('resultIcon');
+            const resultTitle = document.getElementById('resultTitle');
+            const resultDescription = document.getElementById('resultDescription');
+            const checkedUrl = document.getElementById('checkedUrl');
+            const domainName = document.getElementById('domainName');
+            const protocol = document.getElementById('protocol');
+            const urlLength = document.getElementById('urlLength');
+            const hasIPAddress = document.getElementById('hasIPAddress');
+            const isShortened = document.getElementById('isShortened');
+            const subdomainCount = document.getElementById('subdomainCount');
+            const suspiciousIndicators = document.getElementById('suspiciousIndicators');
+            const warningList = document.getElementById('warningList');
+
+            // Clear previous warnings
+            warningList.innerHTML = '';
+            warningList.style.display = 'none';
+
+            // Update URL details
+            checkedUrl.textContent = data.url;
+            domainName.textContent = data.domain || 'Unknown';
+            protocol.textContent = data.protocol || 'Unknown';
+            urlLength.textContent = data.urlLength || 'Unknown';
+            hasIPAddress.textContent = data.hasIPAddress || 'Unknown';
+            isShortened.textContent = data.isShortened || 'Unknown';
+            subdomainCount.textContent = data.subdomainCount || 'Unknown';
+            suspiciousIndicators.textContent = data.suspiciousIndicators || 'Unknown';
+
+            if (data.isSafe) {
+                // Safe result
+                resultIcon.className = 'fas fa-circle-check result-icon result-safe';
+                resultTitle.className = 'result-title result-safe';
+                resultTitle.textContent = '✓ Safe Link';
+                resultDescription.textContent = 'This link appears to be safe. No significant phishing indicators detected.';
+            } else {
+                // Dangerous result
+                resultIcon.className = 'fas fa-triangle-exclamation result-icon result-danger';
+                resultTitle.className = 'result-title result-danger';
+                resultTitle.textContent = '⚠ Potential Threat Detected';
+                resultDescription.textContent = 'This link shows signs of being potentially dangerous. Exercise extreme caution and avoid clicking.';
+
+                // Display warnings if any
+                if (data.warnings && data.warnings.length > 0) {
+                    warningList.style.display = 'block';
+                    data.warnings.forEach(warning => {
+                        const li = document.createElement('li');
+                        li.innerHTML = `<i class="fas fa-exclamation-circle"></i> <span>${warning}</span>`;
+                        warningList.appendChild(li);
+                    });
+                }
+            }
+
+            // Show result container with smooth scroll
+            resultContainer.classList.add('show');
+
+            // Scroll to result
+            setTimeout(() => {
+                resultContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 100);
+        }
+
+        // Check another link
+        checkAnother.addEventListener('click', () => {
+            resultContainer.classList.remove('show');
+            linkInput.value = '';
+            linkInput.focus();
+
+            // Scroll back to form
+            form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+    </script>
+
+</body>
+</html>
